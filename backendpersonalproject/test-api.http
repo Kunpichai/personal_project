@@ -1,0 +1,72 @@
+# Register api
+POST http://localhost:8888/api/v1/auth/register HTTP/1.1
+content-type: application/json
+
+{
+ # "identity" : "1234567890",
+ "identity" : "someone123@ggg.mail",
+ "firstName" : "sometwo",
+ "lastName" : "campcode",
+ "password" : "123456",
+ "confirmPassword" : "123456"
+}
+###
+
+# Register api
+POST http://localhost:8888/api/v1/auth/register HTTP/1.1
+content-type: application/json
+
+{
+ # "identity" : "1234567890",
+ "identity" : "someone@ggg.mail",
+ "firstName" : "someone",
+ "lastName" : "codecamp",
+ "password" : "123456",
+ "confirmPassword" : "123456"
+}
+###
+
+# Register api
+POST http://localhost:8888/api/v1/auth/register HTTP/1.1
+content-type: application/json
+
+{
+ # "identity" : "1234567890",
+ "identity" : "somethree@ggg.mail",
+ "firstName" : "somethree",
+ "lastName" : "codecamp",
+ "password" : "123456789",
+ "confirmPassword" : "123456789"
+}
+###
+
+# Login api
+POST http://localhost:8888/api/v1/auth/login HTTP/1.1
+content-type: application/json
+
+{
+ "identity" : "someone@ggg.mail",
+ "password" : "123456"
+}
+
+###
+
+# Login api
+POST http://localhost:8888/api/v1/auth/login HTTP/1.1
+content-type: application/json
+
+{
+ "identity" : "somethree@ggg.mail",
+ "password" : "123456789"   
+}
+###
+
+# Login api
+POST http://localhost:8888/api/v1/auth/login HTTP/1.1
+content-type: application/json
+
+{
+ "identity" : "andy@ggg.mail",
+ "password" : "123456"
+}
+###

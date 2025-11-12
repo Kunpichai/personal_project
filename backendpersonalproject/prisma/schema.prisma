@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  firstName String
+  lastName  String
+  email     String?   @unique
+  mobile    String?   @unique
+  password  String?
+  bookings  Booking[]
+}
+
+model Restaurant {
+  id       Int       @id @default(autoincrement())
+  name     String?
+  address  String?
+  packages Package[]
+}
+
+model Package {
+  id            Int         @id @default(autoincrement())
+  name          String?
+  price         String?
+  package_date  String?
+  total_package Int
+  bookings      Booking[]
+  restaurant    Restaurant? @relation(fields: [restaurantId], references: [id])
+  restaurantId  Int?
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  user      User?    @relation(fields: [userId], references: [id])
+  userId    Int?
+  package   Package? @relation(fields: [packageId], references: [id])
+  packageId Int?
+}
