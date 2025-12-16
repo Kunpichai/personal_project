@@ -4,13 +4,11 @@ export const restaurants = [
     name: 'Royal Thai Palace',
     cuisine: 'Thai',
     image: 'https://images.unsplash.com/photo-1624726096568-b4cc4806fd7f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0aGFpJTIwcmVzdGF1cmFudCUyMGludGVyaW9yfGVufDF8fHx8MTc2MjMzMTQyMHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-    rating: 4.8,
-    reviews: 245,
     location: 'Sukhumvit, Bangkok',
     description: 'Experience authentic Thai cuisine in an elegant setting. Our buffet features over 50 traditional dishes prepared by award-winning chefs.',
     packages: [
       {
-        id: '1-1',
+        id: '1',
         name: 'Lunch Buffet',
         price: 599,
         description: 'Weekday lunch buffet with Thai favorites',
@@ -23,7 +21,7 @@ export const restaurants = [
         duration: '2 hours',
       },
       {
-        id: '1-2',
+        id: '2',
         name: 'Dinner Buffet',
         price: 899,
         description: 'Premium dinner buffet experience',
@@ -37,7 +35,7 @@ export const restaurants = [
         duration: '2.5 hours',
       },
       {
-        id: '1-3',
+        id: '3',
         name: 'Weekend Premium',
         price: 1299,
         description: 'Ultimate weekend dining experience',
@@ -57,13 +55,11 @@ export const restaurants = [
     name: 'Ocean Seafood Buffet',
     cuisine: 'Seafood',
     image: 'https://images.unsplash.com/photo-1729708475294-fb3be3809dcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzZWFmb29kJTIwYnVmZmV0fGVufDF8fHx8MTc2MjQwNjIwMnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-    rating: 4.9,
-    reviews: 312,
     location: 'Sathorn, Bangkok',
     description: 'Fresh seafood buffet with daily catches from local markets. Specializing in premium oysters, crabs, and lobsters.',
     packages: [
       {
-        id: '2-1',
+        id: '4',
         name: 'Seafood Lunch',
         price: 799,
         description: 'Fresh seafood lunch buffet',
@@ -77,7 +73,7 @@ export const restaurants = [
         duration: '2 hours',
       },
       {
-        id: '2-2',
+        id: '5',
         name: 'Premium Seafood',
         price: 1499,
         description: 'Premium seafood dinner buffet',
@@ -92,7 +88,7 @@ export const restaurants = [
         duration: '2.5 hours',
       },
       {
-        id: '2-3',
+        id: '6',
         name: 'VIP Ocean Experience',
         price: 2499,
         description: 'Exclusive VIP seafood experience',
@@ -113,13 +109,11 @@ export const restaurants = [
     name: 'Sakura Japanese Grill',
     cuisine: 'Japanese',
     image: 'https://images.unsplash.com/photo-1568018508399-e53bc8babdde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJlc3RhdXJhbnR8ZW58MXx8fHwxNzYyMzk3ODI4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-    rating: 4.7,
-    reviews: 189,
     location: 'Thonglor, Bangkok',
     description: 'Authentic Japanese buffet featuring fresh sushi, premium wagyu beef, and traditional grilled items.',
     packages: [
       {
-        id: '3-1',
+        id: '7',
         name: 'Lunch Set',
         price: 699,
         description: 'Japanese lunch buffet',
@@ -133,7 +127,7 @@ export const restaurants = [
         duration: '1.5 hours',
       },
       {
-        id: '3-2',
+        id: '8',
         name: 'Yakiniku Dinner',
         price: 1199,
         description: 'Premium Japanese BBQ buffet',
@@ -148,7 +142,7 @@ export const restaurants = [
         duration: '2 hours',
       },
       {
-        id: '3-3',
+        id: '9',
         name: 'Omakase Buffet',
         price: 1999,
         description: 'Chef\'s selection premium buffet',
@@ -169,13 +163,11 @@ export const restaurants = [
     name: 'La Cucina Italiana',
     cuisine: 'Italian',
     image: 'https://images.unsplash.com/photo-1532117472055-4d0734b51f31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpdGFsaWFuJTIwcmVzdGF1cmFudHxlbnwxfHx8fDE3NjIzNDQyNTF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-    rating: 4.6,
-    reviews: 156,
     location: 'Silom, Bangkok',
     description: 'Rustic Italian buffet with homemade pasta, wood-fired pizzas, and authentic Italian flavors.',
     packages: [
       {
-        id: '4-1',
+        id: '10',
         name: 'Italian Lunch',
         price: 549,
         description: 'Casual Italian lunch buffet',
@@ -189,7 +181,7 @@ export const restaurants = [
         duration: '2 hours',
       },
       {
-        id: '4-2',
+        id: '11',
         name: 'Dinner Italiano',
         price: 999,
         description: 'Premium Italian dinner buffet',
@@ -204,7 +196,7 @@ export const restaurants = [
         duration: '2.5 hours',
       },
       {
-        id: '4-3',
+        id: '12',
         name: 'Famiglia Feast',
         price: 1599,
         description: 'Family-style Italian celebration',
@@ -225,13 +217,11 @@ export const restaurants = [
     name: 'Prime Steakhouse',
     cuisine: 'Steakhouse',
     image: 'https://images.unsplash.com/photo-1673081760594-828ed9f8d0f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdGVha2hvdXNlJTIwaW50ZXJpb3J8ZW58MXx8fHwxNzYyNDA2MjAzfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-    rating: 4.9,
-    reviews: 278,
     location: 'Asoke, Bangkok',
     description: 'Premium steakhouse buffet featuring the finest cuts of meat, grilled to perfection.',
     packages: [
       {
-        id: '5-1',
+        id: '13',
         name: 'Lunch Grill',
         price: 899,
         description: 'Grilled lunch buffet',
@@ -245,7 +235,7 @@ export const restaurants = [
         duration: '2 hours',
       },
       {
-        id: '5-2',
+        id: '14',
         name: 'Premium Steaks',
         price: 1699,
         description: 'Premium steak dinner buffet',
@@ -260,7 +250,7 @@ export const restaurants = [
         duration: '2.5 hours',
       },
       {
-        id: '5-3',
+        id: '15',
         name: 'Butcher\'s Selection',
         price: 2299,
         description: 'Ultimate meat lover\'s buffet',
@@ -281,13 +271,11 @@ export const restaurants = [
     name: 'International Feast',
     cuisine: 'International',
     image: 'https://images.unsplash.com/photo-1690299564210-ff855826b278?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidWZmZXQlMjBmb29kJTIwc3ByZWFkfGVufDF8fHx8MTc2MjMyNDY4Nnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-    rating: 4.7,
-    reviews: 234,
     location: 'Ratchadamri, Bangkok',
     description: 'World cuisine buffet featuring dishes from around the globe in a luxurious setting.',
     packages: [
       {
-        id: '6-1',
+        id: '16',
         name: 'World Lunch',
         price: 799,
         description: 'International lunch buffet',
@@ -301,7 +289,7 @@ export const restaurants = [
         duration: '2 hours',
       },
       {
-        id: '6-2',
+        id: '17',
         name: 'Global Dinner',
         price: 1399,
         description: 'Premium international dinner',
@@ -316,7 +304,7 @@ export const restaurants = [
         duration: '2.5 hours',
       },
       {
-        id: '6-3',
+        id: '18',
         name: 'Luxury Worldwide',
         price: 2199,
         description: 'Luxury international experience',

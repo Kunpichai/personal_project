@@ -6,10 +6,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from '../components/ui/dialog';
-import { Button } from '../components/ui//button';
-import { Input } from '../components/ui//input';
-import { Label } from '../components/ui//label';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
 import { toast } from 'sonner';
+import axios from "axios";
 
 function RegisterForm({ open, onOpenChange, mode, onModeChange }) {
   const [email, setEmail] = useState('');
@@ -18,26 +19,33 @@ function RegisterForm({ open, onOpenChange, mode, onModeChange }) {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [mobile, setMobile] = useState('');
-  
 
-  const handleSubmit = (e) => {
+  console.log('mode', mode)
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (mode === 'signin') {
-      toast.success('Signed in successfully!');
-    } else {
-      toast.success('Account created successfully!');
-    }
+
+    const formData = { firstName, lastName, email, password, confirmPassword, mobile };
+    console.log(formData, "formData")
+
+    const res = await axios.post("http://localhost:8888/api/v1/auth/register", formData)
+    console.log('res', res)
+
+
+    toast.success('Account created successfully!');
+
+
     onOpenChange(false);
     setEmail('');
     setPassword('');
+    setConfirmPassword('');
     setFirstName('');
     setLastName('');
-	setMobile('');
+    setMobile('');
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-w-xs">
         <DialogHeader>
           <DialogTitle className="text-gray-900">
             {mode === 'signin' ? 'Sign In' : 'Sign Up'}
@@ -54,7 +62,7 @@ function RegisterForm({ open, onOpenChange, mode, onModeChange }) {
             <div className="space-y-2">
               <Label htmlFor="firstName">FirstName</Label>
               <Input
-                id="name"
+                id="firstName"
                 type="text"
                 placeholder="FirstName"
                 value={firstName}
@@ -63,7 +71,7 @@ function RegisterForm({ open, onOpenChange, mode, onModeChange }) {
               />
               <Label htmlFor="lastName">LastName</Label>
               <Input
-                id="name"
+                id="lastName"
                 type="text"
                 placeholder="LastName"
                 value={lastName}
@@ -84,19 +92,19 @@ function RegisterForm({ open, onOpenChange, mode, onModeChange }) {
               required
             />
           </div>
-         {mode === 'signup' && (
-          <div className="space-y-2">
-            <Label htmlFor="mobile">Phone number</Label>
-            <Input
-              id="mobile"
-              type="text"
-              placeholder="+66123456789"
-              value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
-              required
-            />
-          </div>
-           )}
+          {mode === 'signup' && (
+            <div className="space-y-2">
+              <Label htmlFor="mobile">Phone number</Label>
+              <Input
+                id="mobile"
+                type="text"
+                placeholder="+66123456789"
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                required
+              />
+            </div>
+          )}
 
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
@@ -110,18 +118,18 @@ function RegisterForm({ open, onOpenChange, mode, onModeChange }) {
             />
           </div>
           {mode === 'signup' && (
-        <div className="space-y-2">
-            <Label htmlFor="confirmPassword">Confirm Password</Label>
-            <Input
+            <div className="space-y-2">
+              <Label htmlFor="confirmPassword">Confirm Password</Label>
+              <Input
                 id="confirmPassword"
                 type="password"
                 placeholder="••••••••"
-                value={confirmPassword} 
-                onChange={(e) => setConfirmPassword(e.target.value)} 
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
                 required
-            />
-        </div>
-    )}
+              />
+            </div>
+          )}
 
           <Button
             type="submit"
@@ -147,4 +155,4 @@ function RegisterForm({ open, onOpenChange, mode, onModeChange }) {
   );
 }
 
-export default RegisterForm
+export default RegisterForm;

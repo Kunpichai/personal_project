@@ -4,6 +4,8 @@ import { Star, MapPin, Clock, Check, Calendar, Users } from 'lucide-react';
 import { restaurants } from '../data/restaurants';
 import { toast } from 'sonner@2.0.3';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import useUserStore from '../stores/userStore';
+
 
 
 export function RestaurantDetailPage() {
@@ -14,6 +16,12 @@ export function RestaurantDetailPage() {
   const [selectedGuests, setSelectedGuests] = useState(2);
   const [date, setDate] = useState('');
 
+  const { isLoggedIn, accessToken } = useUserStore();
+  const [isLoading, setIsLoading] = useState(false);
+
+const BASE_URL = 'http://localhost:8888';
+
+
   const timeSlots = [
     '11:00', '11:30', '12:00', '12:30', '13:00', '13:30',
     '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30'
@@ -23,13 +31,67 @@ export function RestaurantDetailPage() {
     return <Navigate to="/" />;
   }
 
-  const handleBooking = () => {
+  const handleBooking = async () => {
+
+    // console.log('User is logged in:', isLoggedIn);
+    // console.log('AccessToken value BEFORE FETCH:', accessToken);
+
+
+    if (!accessToken || accessToken === '') {
+        toast.error('Token is missing. Please log in again.');
+        setIsLoading(false);
+        return; 
+    }
+
+    if(!isLoggedIn){
+      toast.error('Please sign in to confirm your booking.')
+      return;
+    }
+
     if (!selectedPackage || !date || !selectedTime) {
       toast.error('Please select package, date and time');
       return;
     }
-    const pkg = restaurant.packages.find((p) => p.id === selectedPackage);
-    toast.success(`Booking confirmed for ${pkg?.name} at ${restaurant.name}!`);
+    
+    setIsLoading(true);
+
+    const bookingPayload = {
+        restaurantId: restaurant.id, 
+        packageId: `R${restaurant.id}-${selectedPackage}`,
+        date: date,
+        time: selectedTime,
+        guests: selectedGuests,
+    };
+
+    try{
+      const response = await fetch(`${BASE_URL}/api/v1/booking`, {
+        method : `POST`,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify(bookingPayload)
+      });
+
+      const data = await response.json();
+      if(!response.ok){
+        const errorMessage = data.message || 'Booking failed. Please try again.'
+
+            if (response.status === 401) {
+                toast.error('Session expired. Please log in again.');
+                } else {
+                toast.error(errorMessage);
+            }
+            return;
+        }
+        const pkg = restaurant.packages.find((p) => p.id === selectedPackage);
+        toast.success(`Booking confirmed for ${pkg?.name} at ${restaurant.name}!`);
+      } catch (error) {
+        console.error('Network Error:', error);
+        toast.error('Network error. Could not connect to the server.');
+      } finally {
+        setIsLoading(false); 
+    }
   };
 
   return (
@@ -49,11 +111,6 @@ export function RestaurantDetailPage() {
             </div>
             <h1 className="mb-3 text-white text-3xl lg:text-4xl">{restaurant.name}</h1>
             <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-1">
-                <Star className="h-5 w-5 fill-orange-400 text-orange-400" />
-                <span className="text-lg">{restaurant.rating}</span>
-                <span className="text-white/80 ml-1">({restaurant.reviews} reviews)</span>
-              </div>
               <div className="flex items-center gap-2">
                 <MapPin className="h-5 w-5" />
                 <span>{restaurant.location}</span>
@@ -231,10 +288,10 @@ export function RestaurantDetailPage() {
 
                 <button
                   onClick={handleBooking}
-                  disabled={!selectedPackage}
+                  disabled={!selectedPackage || isLoading}
                   className="w-full bg-linear-to-r from-red-500 to-orange-500 text-white hover:from-red-600 hover:to-orange-600 h-12 text-base shadow-lg hover:shadow-xl transition-all"
                 >
-                  Confirm Booking
+                  {isLoading ? 'Processing...' : 'Confirm Booking'}
                 </button>
 
                 <div className="bg-green-50 border border-green-200 rounded-lg p-3">

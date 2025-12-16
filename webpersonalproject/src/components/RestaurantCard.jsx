@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Star, MapPin, Clock } from 'lucide-react';
+import { MapPin, Clock } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
 export function RestaurantCard({ restaurant }) {
@@ -25,14 +25,6 @@ export function RestaurantCard({ restaurant }) {
           <div className="flex items-center gap-2 text-gray-600 mb-3">
             <MapPin className="h-4 w-4 text-gray-400" />
             <span className="text-sm">{restaurant.location}</span>
-          </div>
-
-          <div className="flex items-center gap-3 mb-4">
-            <div className="flex items-center gap-1">
-              <Star className="h-4 w-4 fill-orange-400 text-orange-400" />
-              <span className="text-sm text-gray-900">{restaurant.rating}</span>
-            </div>
-            <span className="text-sm text-gray-500">({restaurant.reviews} reviews)</span>
           </div>
 
           <div className="flex items-center justify-between pt-4 border-t border-gray-100">

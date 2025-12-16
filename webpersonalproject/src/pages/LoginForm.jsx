@@ -10,29 +10,48 @@ import { Button } from '../components/ui//button';
 import { Input } from '../components/ui//input';
 import { Label } from '../components/ui//label';
 import { toast } from 'sonner';
+import axios from 'axios';
+import useUserStore from '../stores/userStore';
 
 function LoginForm({ open, onOpenChange, mode, onModeChange }) {
+  console.log('mode LoginForm', mode)
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  
+  // const [resetForm, setResetForm] = useState(true)
+  const login = useUserStore(state => state.login)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (mode === 'signin') {
-      toast.success('Signed in successfully!');
-    } else {
-      toast.success('Account created successfully!');
+
+    const formData = {email, password};
+    console.log(formData, "formData")
+    
+    try{
+    const res = await axios.post("http://localhost:8888/api/v1/auth/login", formData)
+    console.log('res', res);  
+    const { token, user } = res.data;
+
+    if( mode === 'signin') {
+      login(user, token)
     }
+    
+    const successMessage = mode === 'signin' ? 'Signed in successfully!' : 'Account created successfully!';
+    toast.success(successMessage);
+   
     onOpenChange(false);
     setEmail('');
     setPassword('');
-    setName('');
-  };
+  
+  }catch (error) {
+    const errMsg = error.response?.data.error || error.message
+		toast.error(errMsg)
+  }
+
+};
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-w-xs">
         <DialogHeader>
           <DialogTitle className="text-gray-900">
             {mode === 'signin' ? 'Sign In' : 'Sign Up'}
@@ -68,19 +87,6 @@ function LoginForm({ open, onOpenChange, mode, onModeChange }) {
               required
             />
           </div>
-          {mode === 'signup' && (
-        <div className="space-y-2">
-            <Label htmlFor="confirmPassword">Confirm Password</Label>
-            <Input
-                id="confirmPassword"
-                type="password"
-                placeholder="••••••••"
-                value={confirmPassword} 
-                onChange={(e) => setConfirmPassword(e.target.value)} 
-                required
-            />
-        </div>
-    )}
 
           <Button
             type="submit"
