@@ -127,7 +127,10 @@ exports.Prisma.UserScalarFieldEnum = {
   lastName: 'lastName',
   email: 'email',
   mobile: 'mobile',
-  password: 'password'
+  password: 'password',
+  role: 'role',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.RestaurantScalarFieldEnum = {
@@ -147,8 +150,14 @@ exports.Prisma.PackageScalarFieldEnum = {
 
 exports.Prisma.BookingScalarFieldEnum = {
   id: 'id',
+  date: 'date',
+  time: 'time',
+  guests: 'guests',
+  status: 'status',
+  createdAt: 'createdAt',
   userId: 'userId',
-  packageId: 'packageId'
+  packageId: 'packageId',
+  restaurantId: 'restaurantId'
 };
 
 exports.Prisma.SortOrder = {
@@ -180,6 +189,14 @@ exports.Prisma.PackageOrderByRelevanceFieldEnum = {
   package_date: 'package_date'
 };
 
+exports.Prisma.BookingOrderByRelevanceFieldEnum = {
+  time: 'time',
+  status: 'status'
+};
+exports.Role = exports.$Enums.Role = {
+  ADMIN: 'ADMIN',
+  USER: 'USER'
+};
 
 exports.Prisma.ModelName = {
   User: 'User',

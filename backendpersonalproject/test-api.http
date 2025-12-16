@@ -40,12 +40,27 @@ content-type: application/json
 }
 ###
 
+# Register api
+POST http://localhost:8888/api/v1/auth/register HTTP/1.1
+content-type: application/json
+
+{
+ # "identity" : "1234567890",
+ "identity" : "somebobby@ggg.mail",
+ "firstName" : "somebobby",
+ "lastName" : "codecamp",
+ "password" : "123456789",
+ "confirmPassword" : "123456789"
+}
+###
+
+
 # Login api
 POST http://localhost:8888/api/v1/auth/login HTTP/1.1
 content-type: application/json
 
 {
- "identity" : "someone@ggg.mail",
+ "email" : "someone@ggg.mail",
  "password" : "123456"
 }
 
@@ -56,7 +71,7 @@ POST http://localhost:8888/api/v1/auth/login HTTP/1.1
 content-type: application/json
 
 {
- "identity" : "somethree@ggg.mail",
+ "email" : "somethree@ggg.mail",
  "password" : "123456789"   
 }
 ###
@@ -66,7 +81,24 @@ POST http://localhost:8888/api/v1/auth/login HTTP/1.1
 content-type: application/json
 
 {
- "identity" : "andy@ggg.mail",
+ "email" : "andy@ggg.mail",
  "password" : "123456"
 }
 ###
+
+# booking api
+POST http://localhost:8888/api/v1/booking HTTP/1.1
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYzMDg5Njc3LCJleHAiOjE3NjQzODU2Nzd9.xzCAPdB1AeN61YvgAPwuE68EeR-pn4EMODdwKEkVYVQ
+
+{
+    "restaurantId": "r101",
+    "selectedPackage": "pkgA",
+    "date": "2025-12-25",
+    "selectedTime": "19:00",
+    "selectedGuests": 4
+}
+###
+
+GET http://localhost:8888/api/v1/booking/history HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYzMzY5MjUxLCJleHAiOjE3NjQ2NjUyNTF9.fovLC9EPe_zyH9Dyz6vvWndLuf6lrSSqrb1KPK0-72M

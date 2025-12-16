@@ -1,33 +1,19 @@
-import * as jose from 'jose'
+import jwt from 'jsonwebtoken';
 
-const secretKey = Buffer.from(process.env.JWT_SECRET_TOKEN, 'base64')
+const SECRET = process.env.JWT_SECRET || 'ILOVEMooDeng'; 
+const EXPIRE_TIME = '15d'
 
-console.log("secretKey", secretKey)
+console.log("secretKey",SECRET)
 
 const jwtSecretKey = {
-    encryptToke: async (payload) => {
-        return new jose.EncryptJWT({...payload})
-         .setIssuer("") //คนสร้าง
-         .setAudience("") //คนรับ
-         .setProtectedHeader({alg : "dir",enc:"A2566CM"})
-         .setIssuedAt()
-         .setExpirationTime("id")
-         .encrypt(secretKey)
-
+    signToken: async (payload) => {
+        return jwt.sign(payload, SECRET, {expiresIn: EXPIRE_TIME})
     },
-    decryptToke : async (token) => {
-
-        //
-        const result = await jose.jwtDecrypt(token, secretKey,{
-            issuer : "bbbbb",
-            audience: "aaaaaa"
-        })
-        const {
-            payload: {iss, and, sub, ...data},
-        } = result
-
+    verifyToken : async (token) => {
+    // console.log('token', token)
+       return jwt.verify(token, SECRET);
+        }
     }
         
-}
 
 export default jwtSecretKey

@@ -7,6 +7,7 @@ const mainRouter = Router();
 mainRouter.use('/auth', authRouter)
 
 mainRouter.use('/admin', adminRouter)
-mainRouter.use('/reservation' ,()=>{})
+
+// mainRouter.use('/reservation' ,()=>{})
 
 export default mainRouter;

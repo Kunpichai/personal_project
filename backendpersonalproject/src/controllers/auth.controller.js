@@ -2,31 +2,38 @@ import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import createHttpError from "http-errors"
 import identityKeyUtil from "../utils/identity-key.util.js"
-// import prisma from "../config/prisma.config.js"
+import prisma from "../config/prisma.config.js"
 import { loginSchema, registerSchema } from '../schemas/auth.schema.js'
 import { createUser, getUserBy } from '../services/user.service.js'
 
 
 export const register = async (req, res, next) => {
- const {identity, firstName, lastName, password, confirmPassword} = req.body
+ const {email, firstName, lastName, password, mobile} = req.body
+ console.log('req.body', req.body)
+
  
  
 // validation
 const user = registerSchema.parse(req.body)
-const identityKey = user.email ? 'email' : 'mobile'
+
  
  
    // find user for non-duplicate
- const haveUser = await getUserBy(identityKey, identity)
+ const haveUser = await getUserBy({email})
+ console.log('haveUser', haveUser
+ )
  if(haveUser) {
    return next(createHttpError[409]('This user already register')) }
 
  const newUser = {
-   [identityKey] : identity,
-   password : await bcrypt.hash(password, 10),
-   firstName : firstName,
-   lastName : lastName }
- const result = await createUser(user)
+  email : email,
+  password : await bcrypt.hash(password, 10),
+  firstName : firstName,
+  lastName : lastName,
+  mobile : mobile  
+}
+   
+ const result = await prisma.user.create({data : newUser})
  res.json({
    msg : 'Register Successful',
    result : result
@@ -34,15 +41,17 @@ const identityKey = user.email ? 'email' : 'mobile'
 
 
 export const login = async (req,res,next) => {
-  const {identity, password } = req.body
+  const {email, password } = req.body
   const user = loginSchema.parse(req.body) 
-  const foundUser = await getUserBy(user.email? 'email' : 'mobile' , identity)
+  const foundUser = await getUserBy({email : user.email})
+  
+  console.log('foundUser loginSchema', foundUser)
   
   //check user
   if(!foundUser) { return next(createHttpError[401]('Invalid Login')) }
 
   //check password
-  let pwOk = bcrypt.compare(password, foundUser.password)
+  let pwOk = await bcrypt.compare(password, foundUser.password)
   if(!pwOk) { 
     return next(createHttpError[401]('Invalid Login'))  
   }

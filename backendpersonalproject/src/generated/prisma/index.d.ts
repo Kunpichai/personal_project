@@ -35,6 +35,23 @@ export type Package = $Result.DefaultSelection<Prisma.$PackagePayload>
 export type Booking = $Result.DefaultSelection<Prisma.$BookingPayload>
 
 /**
+ * Enums
+ */
+export namespace $Enums {
+  export const Role: {
+  ADMIN: 'ADMIN',
+  USER: 'USER'
+};
+
+export type Role = (typeof Role)[keyof typeof Role]
+
+}
+
+export type Role = $Enums.Role
+
+export const Role: typeof $Enums.Role
+
+/**
  * ##  Prisma Client ʲˢ
  *
  * Type-safe database client for TypeScript & Node.js
@@ -1134,10 +1151,12 @@ export namespace Prisma {
 
   export type RestaurantCountOutputType = {
     packages: number
+    booking: number
   }
 
   export type RestaurantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     packages?: boolean | RestaurantCountOutputTypeCountPackagesArgs
+    booking?: boolean | RestaurantCountOutputTypeCountBookingArgs
   }
 
   // Custom InputTypes
@@ -1156,6 +1175,13 @@ export namespace Prisma {
    */
   export type RestaurantCountOutputTypeCountPackagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PackageWhereInput
+  }
+
+  /**
+   * RestaurantCountOutputType without action
+   */
+  export type RestaurantCountOutputTypeCountBookingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BookingWhereInput
   }
 
 
@@ -1221,6 +1247,9 @@ export namespace Prisma {
     email: string | null
     mobile: string | null
     password: string | null
+    role: $Enums.Role | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -1230,6 +1259,9 @@ export namespace Prisma {
     email: string | null
     mobile: string | null
     password: string | null
+    role: $Enums.Role | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -1239,6 +1271,9 @@ export namespace Prisma {
     email: number
     mobile: number
     password: number
+    role: number
+    createdAt: number
+    updatedAt: number
     _all: number
   }
 
@@ -1258,6 +1293,9 @@ export namespace Prisma {
     email?: true
     mobile?: true
     password?: true
+    role?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -1267,6 +1305,9 @@ export namespace Prisma {
     email?: true
     mobile?: true
     password?: true
+    role?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -1276,6 +1317,9 @@ export namespace Prisma {
     email?: true
     mobile?: true
     password?: true
+    role?: true
+    createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -1372,6 +1416,9 @@ export namespace Prisma {
     email: string | null
     mobile: string | null
     password: string | null
+    role: $Enums.Role
+    createdAt: Date
+    updatedAt: Date
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -1400,6 +1447,9 @@ export namespace Prisma {
     email?: boolean
     mobile?: boolean
     password?: boolean
+    role?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
     bookings?: boolean | User$bookingsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -1413,9 +1463,12 @@ export namespace Prisma {
     email?: boolean
     mobile?: boolean
     password?: boolean
+    role?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "mobile" | "password", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "mobile" | "password" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     bookings?: boolean | User$bookingsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1433,6 +1486,9 @@ export namespace Prisma {
       email: string | null
       mobile: string | null
       password: string | null
+      role: $Enums.Role
+      createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -1809,6 +1865,9 @@ export namespace Prisma {
     readonly email: FieldRef<"User", 'String'>
     readonly mobile: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
+    readonly role: FieldRef<"User", 'Role'>
+    readonly createdAt: FieldRef<"User", 'DateTime'>
+    readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
     
 
@@ -2377,6 +2436,7 @@ export namespace Prisma {
     name?: boolean
     address?: boolean
     packages?: boolean | Restaurant$packagesArgs<ExtArgs>
+    booking?: boolean | Restaurant$bookingArgs<ExtArgs>
     _count?: boolean | RestaurantCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["restaurant"]>
 
@@ -2391,6 +2451,7 @@ export namespace Prisma {
   export type RestaurantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "address", ExtArgs["result"]["restaurant"]>
   export type RestaurantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     packages?: boolean | Restaurant$packagesArgs<ExtArgs>
+    booking?: boolean | Restaurant$bookingArgs<ExtArgs>
     _count?: boolean | RestaurantCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -2398,6 +2459,7 @@ export namespace Prisma {
     name: "Restaurant"
     objects: {
       packages: Prisma.$PackagePayload<ExtArgs>[]
+      booking: Prisma.$BookingPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -2744,6 +2806,7 @@ export namespace Prisma {
   export interface Prisma__RestaurantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     packages<T extends Restaurant$packagesArgs<ExtArgs> = {}>(args?: Subset<T, Restaurant$packagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    booking<T extends Restaurant$bookingArgs<ExtArgs> = {}>(args?: Subset<T, Restaurant$bookingArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3143,6 +3206,30 @@ export namespace Prisma {
   }
 
   /**
+   * Restaurant.booking
+   */
+  export type Restaurant$bookingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Booking
+     */
+    select?: BookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Booking
+     */
+    omit?: BookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BookingInclude<ExtArgs> | null
+    where?: BookingWhereInput
+    orderBy?: BookingOrderByWithRelationInput | BookingOrderByWithRelationInput[]
+    cursor?: BookingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BookingScalarFieldEnum | BookingScalarFieldEnum[]
+  }
+
+  /**
    * Restaurant without action
    */
   export type RestaurantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3346,7 +3433,7 @@ export namespace Prisma {
     price: string | null
     package_date: string | null
     total_package: number
-    restaurantId: number | null
+    restaurantId: number
     _count: PackageCountAggregateOutputType | null
     _avg: PackageAvgAggregateOutputType | null
     _sum: PackageSumAggregateOutputType | null
@@ -3376,7 +3463,7 @@ export namespace Prisma {
     total_package?: boolean
     restaurantId?: boolean
     bookings?: boolean | Package$bookingsArgs<ExtArgs>
-    restaurant?: boolean | Package$restaurantArgs<ExtArgs>
+    restaurant?: boolean | RestaurantDefaultArgs<ExtArgs>
     _count?: boolean | PackageCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["package"]>
 
@@ -3394,7 +3481,7 @@ export namespace Prisma {
   export type PackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "price" | "package_date" | "total_package" | "restaurantId", ExtArgs["result"]["package"]>
   export type PackageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     bookings?: boolean | Package$bookingsArgs<ExtArgs>
-    restaurant?: boolean | Package$restaurantArgs<ExtArgs>
+    restaurant?: boolean | RestaurantDefaultArgs<ExtArgs>
     _count?: boolean | PackageCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -3402,7 +3489,7 @@ export namespace Prisma {
     name: "Package"
     objects: {
       bookings: Prisma.$BookingPayload<ExtArgs>[]
-      restaurant: Prisma.$RestaurantPayload<ExtArgs> | null
+      restaurant: Prisma.$RestaurantPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -3410,7 +3497,7 @@ export namespace Prisma {
       price: string | null
       package_date: string | null
       total_package: number
-      restaurantId: number | null
+      restaurantId: number
     }, ExtArgs["result"]["package"]>
     composites: {}
   }
@@ -3752,7 +3839,7 @@ export namespace Prisma {
   export interface Prisma__PackageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     bookings<T extends Package$bookingsArgs<ExtArgs> = {}>(args?: Subset<T, Package$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    restaurant<T extends Package$restaurantArgs<ExtArgs> = {}>(args?: Subset<T, Package$restaurantArgs<ExtArgs>>): Prisma__RestaurantClient<$Result.GetResult<Prisma.$RestaurantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    restaurant<T extends RestaurantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RestaurantDefaultArgs<ExtArgs>>): Prisma__RestaurantClient<$Result.GetResult<Prisma.$RestaurantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4155,25 +4242,6 @@ export namespace Prisma {
   }
 
   /**
-   * Package.restaurant
-   */
-  export type Package$restaurantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Restaurant
-     */
-    select?: RestaurantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Restaurant
-     */
-    omit?: RestaurantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: RestaurantInclude<ExtArgs> | null
-    where?: RestaurantWhereInput
-  }
-
-  /**
    * Package without action
    */
   export type PackageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4206,64 +4274,108 @@ export namespace Prisma {
 
   export type BookingAvgAggregateOutputType = {
     id: number | null
+    guests: number | null
     userId: number | null
     packageId: number | null
+    restaurantId: number | null
   }
 
   export type BookingSumAggregateOutputType = {
     id: number | null
+    guests: number | null
     userId: number | null
     packageId: number | null
+    restaurantId: number | null
   }
 
   export type BookingMinAggregateOutputType = {
     id: number | null
+    date: Date | null
+    time: string | null
+    guests: number | null
+    status: string | null
+    createdAt: Date | null
     userId: number | null
     packageId: number | null
+    restaurantId: number | null
   }
 
   export type BookingMaxAggregateOutputType = {
     id: number | null
+    date: Date | null
+    time: string | null
+    guests: number | null
+    status: string | null
+    createdAt: Date | null
     userId: number | null
     packageId: number | null
+    restaurantId: number | null
   }
 
   export type BookingCountAggregateOutputType = {
     id: number
+    date: number
+    time: number
+    guests: number
+    status: number
+    createdAt: number
     userId: number
     packageId: number
+    restaurantId: number
     _all: number
   }
 
 
   export type BookingAvgAggregateInputType = {
     id?: true
+    guests?: true
     userId?: true
     packageId?: true
+    restaurantId?: true
   }
 
   export type BookingSumAggregateInputType = {
     id?: true
+    guests?: true
     userId?: true
     packageId?: true
+    restaurantId?: true
   }
 
   export type BookingMinAggregateInputType = {
     id?: true
+    date?: true
+    time?: true
+    guests?: true
+    status?: true
+    createdAt?: true
     userId?: true
     packageId?: true
+    restaurantId?: true
   }
 
   export type BookingMaxAggregateInputType = {
     id?: true
+    date?: true
+    time?: true
+    guests?: true
+    status?: true
+    createdAt?: true
     userId?: true
     packageId?: true
+    restaurantId?: true
   }
 
   export type BookingCountAggregateInputType = {
     id?: true
+    date?: true
+    time?: true
+    guests?: true
+    status?: true
+    createdAt?: true
     userId?: true
     packageId?: true
+    restaurantId?: true
     _all?: true
   }
 
@@ -4355,8 +4467,14 @@ export namespace Prisma {
 
   export type BookingGroupByOutputType = {
     id: number
+    date: Date
+    time: string
+    guests: number
+    status: string
+    createdAt: Date
     userId: number | null
     packageId: number | null
+    restaurantId: number | null
     _count: BookingCountAggregateOutputType | null
     _avg: BookingAvgAggregateOutputType | null
     _sum: BookingSumAggregateOutputType | null
@@ -4380,24 +4498,38 @@ export namespace Prisma {
 
   export type BookingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    date?: boolean
+    time?: boolean
+    guests?: boolean
+    status?: boolean
+    createdAt?: boolean
     userId?: boolean
     packageId?: boolean
+    restaurantId?: boolean
     user?: boolean | Booking$userArgs<ExtArgs>
     package?: boolean | Booking$packageArgs<ExtArgs>
+    restaurant?: boolean | Booking$restaurantArgs<ExtArgs>
   }, ExtArgs["result"]["booking"]>
 
 
 
   export type BookingSelectScalar = {
     id?: boolean
+    date?: boolean
+    time?: boolean
+    guests?: boolean
+    status?: boolean
+    createdAt?: boolean
     userId?: boolean
     packageId?: boolean
+    restaurantId?: boolean
   }
 
-  export type BookingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "packageId", ExtArgs["result"]["booking"]>
+  export type BookingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "date" | "time" | "guests" | "status" | "createdAt" | "userId" | "packageId" | "restaurantId", ExtArgs["result"]["booking"]>
   export type BookingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Booking$userArgs<ExtArgs>
     package?: boolean | Booking$packageArgs<ExtArgs>
+    restaurant?: boolean | Booking$restaurantArgs<ExtArgs>
   }
 
   export type $BookingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4405,11 +4537,18 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs> | null
       package: Prisma.$PackagePayload<ExtArgs> | null
+      restaurant: Prisma.$RestaurantPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
+      date: Date
+      time: string
+      guests: number
+      status: string
+      createdAt: Date
       userId: number | null
       packageId: number | null
+      restaurantId: number | null
     }, ExtArgs["result"]["booking"]>
     composites: {}
   }
@@ -4752,6 +4891,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends Booking$userArgs<ExtArgs> = {}>(args?: Subset<T, Booking$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     package<T extends Booking$packageArgs<ExtArgs> = {}>(args?: Subset<T, Booking$packageArgs<ExtArgs>>): Prisma__PackageClient<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    restaurant<T extends Booking$restaurantArgs<ExtArgs> = {}>(args?: Subset<T, Booking$restaurantArgs<ExtArgs>>): Prisma__RestaurantClient<$Result.GetResult<Prisma.$RestaurantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4782,8 +4922,14 @@ export namespace Prisma {
    */
   interface BookingFieldRefs {
     readonly id: FieldRef<"Booking", 'Int'>
+    readonly date: FieldRef<"Booking", 'DateTime'>
+    readonly time: FieldRef<"Booking", 'String'>
+    readonly guests: FieldRef<"Booking", 'Int'>
+    readonly status: FieldRef<"Booking", 'String'>
+    readonly createdAt: FieldRef<"Booking", 'DateTime'>
     readonly userId: FieldRef<"Booking", 'Int'>
     readonly packageId: FieldRef<"Booking", 'Int'>
+    readonly restaurantId: FieldRef<"Booking", 'Int'>
   }
     
 
@@ -5002,7 +5148,7 @@ export namespace Prisma {
     /**
      * The data needed to create a Booking.
      */
-    data?: XOR<BookingCreateInput, BookingUncheckedCreateInput>
+    data: XOR<BookingCreateInput, BookingUncheckedCreateInput>
   }
 
   /**
@@ -5165,6 +5311,25 @@ export namespace Prisma {
   }
 
   /**
+   * Booking.restaurant
+   */
+  export type Booking$restaurantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Restaurant
+     */
+    select?: RestaurantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Restaurant
+     */
+    omit?: RestaurantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RestaurantInclude<ExtArgs> | null
+    where?: RestaurantWhereInput
+  }
+
+  /**
    * Booking without action
    */
   export type BookingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5203,7 +5368,10 @@ export namespace Prisma {
     lastName: 'lastName',
     email: 'email',
     mobile: 'mobile',
-    password: 'password'
+    password: 'password',
+    role: 'role',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -5232,8 +5400,14 @@ export namespace Prisma {
 
   export const BookingScalarFieldEnum: {
     id: 'id',
+    date: 'date',
+    time: 'time',
+    guests: 'guests',
+    status: 'status',
+    createdAt: 'createdAt',
     userId: 'userId',
-    packageId: 'packageId'
+    packageId: 'packageId',
+    restaurantId: 'restaurantId'
   };
 
   export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
@@ -5283,6 +5457,14 @@ export namespace Prisma {
   export type PackageOrderByRelevanceFieldEnum = (typeof PackageOrderByRelevanceFieldEnum)[keyof typeof PackageOrderByRelevanceFieldEnum]
 
 
+  export const BookingOrderByRelevanceFieldEnum: {
+    time: 'time',
+    status: 'status'
+  };
+
+  export type BookingOrderByRelevanceFieldEnum = (typeof BookingOrderByRelevanceFieldEnum)[keyof typeof BookingOrderByRelevanceFieldEnum]
+
+
   /**
    * Field references
    */
@@ -5299,6 +5481,20 @@ export namespace Prisma {
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
+    
+
+
+  /**
+   * Reference to a field of type 'Role'
+   */
+  export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime'
+   */
+  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
     
 
 
@@ -5322,6 +5518,9 @@ export namespace Prisma {
     email?: StringNullableFilter<"User"> | string | null
     mobile?: StringNullableFilter<"User"> | string | null
     password?: StringNullableFilter<"User"> | string | null
+    role?: EnumRoleFilter<"User"> | $Enums.Role
+    createdAt?: DateTimeFilter<"User"> | Date | string
+    updatedAt?: DateTimeFilter<"User"> | Date | string
     bookings?: BookingListRelationFilter
   }
 
@@ -5332,6 +5531,9 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     mobile?: SortOrderInput | SortOrder
     password?: SortOrderInput | SortOrder
+    role?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
     bookings?: BookingOrderByRelationAggregateInput
     _relevance?: UserOrderByRelevanceInput
   }
@@ -5346,6 +5548,9 @@ export namespace Prisma {
     firstName?: StringFilter<"User"> | string
     lastName?: StringFilter<"User"> | string
     password?: StringNullableFilter<"User"> | string | null
+    role?: EnumRoleFilter<"User"> | $Enums.Role
+    createdAt?: DateTimeFilter<"User"> | Date | string
+    updatedAt?: DateTimeFilter<"User"> | Date | string
     bookings?: BookingListRelationFilter
   }, "id" | "email" | "mobile">
 
@@ -5356,6 +5561,9 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     mobile?: SortOrderInput | SortOrder
     password?: SortOrderInput | SortOrder
+    role?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -5373,6 +5581,9 @@ export namespace Prisma {
     email?: StringNullableWithAggregatesFilter<"User"> | string | null
     mobile?: StringNullableWithAggregatesFilter<"User"> | string | null
     password?: StringNullableWithAggregatesFilter<"User"> | string | null
+    role?: EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
+    createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
 
   export type RestaurantWhereInput = {
@@ -5383,6 +5594,7 @@ export namespace Prisma {
     name?: StringNullableFilter<"Restaurant"> | string | null
     address?: StringNullableFilter<"Restaurant"> | string | null
     packages?: PackageListRelationFilter
+    booking?: BookingListRelationFilter
   }
 
   export type RestaurantOrderByWithRelationInput = {
@@ -5390,6 +5602,7 @@ export namespace Prisma {
     name?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
     packages?: PackageOrderByRelationAggregateInput
+    booking?: BookingOrderByRelationAggregateInput
     _relevance?: RestaurantOrderByRelevanceInput
   }
 
@@ -5401,6 +5614,7 @@ export namespace Prisma {
     name?: StringNullableFilter<"Restaurant"> | string | null
     address?: StringNullableFilter<"Restaurant"> | string | null
     packages?: PackageListRelationFilter
+    booking?: BookingListRelationFilter
   }, "id">
 
   export type RestaurantOrderByWithAggregationInput = {
@@ -5432,9 +5646,9 @@ export namespace Prisma {
     price?: StringNullableFilter<"Package"> | string | null
     package_date?: StringNullableFilter<"Package"> | string | null
     total_package?: IntFilter<"Package"> | number
-    restaurantId?: IntNullableFilter<"Package"> | number | null
+    restaurantId?: IntFilter<"Package"> | number
     bookings?: BookingListRelationFilter
-    restaurant?: XOR<RestaurantNullableScalarRelationFilter, RestaurantWhereInput> | null
+    restaurant?: XOR<RestaurantScalarRelationFilter, RestaurantWhereInput>
   }
 
   export type PackageOrderByWithRelationInput = {
@@ -5443,7 +5657,7 @@ export namespace Prisma {
     price?: SortOrderInput | SortOrder
     package_date?: SortOrderInput | SortOrder
     total_package?: SortOrder
-    restaurantId?: SortOrderInput | SortOrder
+    restaurantId?: SortOrder
     bookings?: BookingOrderByRelationAggregateInput
     restaurant?: RestaurantOrderByWithRelationInput
     _relevance?: PackageOrderByRelevanceInput
@@ -5458,9 +5672,9 @@ export namespace Prisma {
     price?: StringNullableFilter<"Package"> | string | null
     package_date?: StringNullableFilter<"Package"> | string | null
     total_package?: IntFilter<"Package"> | number
-    restaurantId?: IntNullableFilter<"Package"> | number | null
+    restaurantId?: IntFilter<"Package"> | number
     bookings?: BookingListRelationFilter
-    restaurant?: XOR<RestaurantNullableScalarRelationFilter, RestaurantWhereInput> | null
+    restaurant?: XOR<RestaurantScalarRelationFilter, RestaurantWhereInput>
   }, "id">
 
   export type PackageOrderByWithAggregationInput = {
@@ -5469,7 +5683,7 @@ export namespace Prisma {
     price?: SortOrderInput | SortOrder
     package_date?: SortOrderInput | SortOrder
     total_package?: SortOrder
-    restaurantId?: SortOrderInput | SortOrder
+    restaurantId?: SortOrder
     _count?: PackageCountOrderByAggregateInput
     _avg?: PackageAvgOrderByAggregateInput
     _max?: PackageMaxOrderByAggregateInput
@@ -5486,7 +5700,7 @@ export namespace Prisma {
     price?: StringNullableWithAggregatesFilter<"Package"> | string | null
     package_date?: StringNullableWithAggregatesFilter<"Package"> | string | null
     total_package?: IntWithAggregatesFilter<"Package"> | number
-    restaurantId?: IntNullableWithAggregatesFilter<"Package"> | number | null
+    restaurantId?: IntWithAggregatesFilter<"Package"> | number
   }
 
   export type BookingWhereInput = {
@@ -5494,18 +5708,33 @@ export namespace Prisma {
     OR?: BookingWhereInput[]
     NOT?: BookingWhereInput | BookingWhereInput[]
     id?: IntFilter<"Booking"> | number
+    date?: DateTimeFilter<"Booking"> | Date | string
+    time?: StringFilter<"Booking"> | string
+    guests?: IntFilter<"Booking"> | number
+    status?: StringFilter<"Booking"> | string
+    createdAt?: DateTimeFilter<"Booking"> | Date | string
     userId?: IntNullableFilter<"Booking"> | number | null
     packageId?: IntNullableFilter<"Booking"> | number | null
+    restaurantId?: IntNullableFilter<"Booking"> | number | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     package?: XOR<PackageNullableScalarRelationFilter, PackageWhereInput> | null
+    restaurant?: XOR<RestaurantNullableScalarRelationFilter, RestaurantWhereInput> | null
   }
 
   export type BookingOrderByWithRelationInput = {
     id?: SortOrder
+    date?: SortOrder
+    time?: SortOrder
+    guests?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
     userId?: SortOrderInput | SortOrder
     packageId?: SortOrderInput | SortOrder
+    restaurantId?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
     package?: PackageOrderByWithRelationInput
+    restaurant?: RestaurantOrderByWithRelationInput
+    _relevance?: BookingOrderByRelevanceInput
   }
 
   export type BookingWhereUniqueInput = Prisma.AtLeast<{
@@ -5513,16 +5742,29 @@ export namespace Prisma {
     AND?: BookingWhereInput | BookingWhereInput[]
     OR?: BookingWhereInput[]
     NOT?: BookingWhereInput | BookingWhereInput[]
+    date?: DateTimeFilter<"Booking"> | Date | string
+    time?: StringFilter<"Booking"> | string
+    guests?: IntFilter<"Booking"> | number
+    status?: StringFilter<"Booking"> | string
+    createdAt?: DateTimeFilter<"Booking"> | Date | string
     userId?: IntNullableFilter<"Booking"> | number | null
     packageId?: IntNullableFilter<"Booking"> | number | null
+    restaurantId?: IntNullableFilter<"Booking"> | number | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     package?: XOR<PackageNullableScalarRelationFilter, PackageWhereInput> | null
+    restaurant?: XOR<RestaurantNullableScalarRelationFilter, RestaurantWhereInput> | null
   }, "id">
 
   export type BookingOrderByWithAggregationInput = {
     id?: SortOrder
+    date?: SortOrder
+    time?: SortOrder
+    guests?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
     userId?: SortOrderInput | SortOrder
     packageId?: SortOrderInput | SortOrder
+    restaurantId?: SortOrderInput | SortOrder
     _count?: BookingCountOrderByAggregateInput
     _avg?: BookingAvgOrderByAggregateInput
     _max?: BookingMaxOrderByAggregateInput
@@ -5535,8 +5777,14 @@ export namespace Prisma {
     OR?: BookingScalarWhereWithAggregatesInput[]
     NOT?: BookingScalarWhereWithAggregatesInput | BookingScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Booking"> | number
+    date?: DateTimeWithAggregatesFilter<"Booking"> | Date | string
+    time?: StringWithAggregatesFilter<"Booking"> | string
+    guests?: IntWithAggregatesFilter<"Booking"> | number
+    status?: StringWithAggregatesFilter<"Booking"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Booking"> | Date | string
     userId?: IntNullableWithAggregatesFilter<"Booking"> | number | null
     packageId?: IntNullableWithAggregatesFilter<"Booking"> | number | null
+    restaurantId?: IntNullableWithAggregatesFilter<"Booking"> | number | null
   }
 
   export type UserCreateInput = {
@@ -5545,6 +5793,9 @@ export namespace Prisma {
     email?: string | null
     mobile?: string | null
     password?: string | null
+    role?: $Enums.Role
+    createdAt?: Date | string
+    updatedAt?: Date | string
     bookings?: BookingCreateNestedManyWithoutUserInput
   }
 
@@ -5555,6 +5806,9 @@ export namespace Prisma {
     email?: string | null
     mobile?: string | null
     password?: string | null
+    role?: $Enums.Role
+    createdAt?: Date | string
+    updatedAt?: Date | string
     bookings?: BookingUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -5564,6 +5818,9 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     mobile?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bookings?: BookingUpdateManyWithoutUserNestedInput
   }
 
@@ -5574,6 +5831,9 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     mobile?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bookings?: BookingUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -5584,6 +5844,9 @@ export namespace Prisma {
     email?: string | null
     mobile?: string | null
     password?: string | null
+    role?: $Enums.Role
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type UserUpdateManyMutationInput = {
@@ -5592,6 +5855,9 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     mobile?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -5601,12 +5867,16 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     mobile?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RestaurantCreateInput = {
     name?: string | null
     address?: string | null
     packages?: PackageCreateNestedManyWithoutRestaurantInput
+    booking?: BookingCreateNestedManyWithoutRestaurantInput
   }
 
   export type RestaurantUncheckedCreateInput = {
@@ -5614,12 +5884,14 @@ export namespace Prisma {
     name?: string | null
     address?: string | null
     packages?: PackageUncheckedCreateNestedManyWithoutRestaurantInput
+    booking?: BookingUncheckedCreateNestedManyWithoutRestaurantInput
   }
 
   export type RestaurantUpdateInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     packages?: PackageUpdateManyWithoutRestaurantNestedInput
+    booking?: BookingUpdateManyWithoutRestaurantNestedInput
   }
 
   export type RestaurantUncheckedUpdateInput = {
@@ -5627,6 +5899,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     packages?: PackageUncheckedUpdateManyWithoutRestaurantNestedInput
+    booking?: BookingUncheckedUpdateManyWithoutRestaurantNestedInput
   }
 
   export type RestaurantCreateManyInput = {
@@ -5652,7 +5925,7 @@ export namespace Prisma {
     package_date?: string | null
     total_package: number
     bookings?: BookingCreateNestedManyWithoutPackageInput
-    restaurant?: RestaurantCreateNestedOneWithoutPackagesInput
+    restaurant: RestaurantCreateNestedOneWithoutPackagesInput
   }
 
   export type PackageUncheckedCreateInput = {
@@ -5661,7 +5934,7 @@ export namespace Prisma {
     price?: string | null
     package_date?: string | null
     total_package: number
-    restaurantId?: number | null
+    restaurantId: number
     bookings?: BookingUncheckedCreateNestedManyWithoutPackageInput
   }
 
@@ -5671,7 +5944,7 @@ export namespace Prisma {
     package_date?: NullableStringFieldUpdateOperationsInput | string | null
     total_package?: IntFieldUpdateOperationsInput | number
     bookings?: BookingUpdateManyWithoutPackageNestedInput
-    restaurant?: RestaurantUpdateOneWithoutPackagesNestedInput
+    restaurant?: RestaurantUpdateOneRequiredWithoutPackagesNestedInput
   }
 
   export type PackageUncheckedUpdateInput = {
@@ -5680,7 +5953,7 @@ export namespace Prisma {
     price?: NullableStringFieldUpdateOperationsInput | string | null
     package_date?: NullableStringFieldUpdateOperationsInput | string | null
     total_package?: IntFieldUpdateOperationsInput | number
-    restaurantId?: NullableIntFieldUpdateOperationsInput | number | null
+    restaurantId?: IntFieldUpdateOperationsInput | number
     bookings?: BookingUncheckedUpdateManyWithoutPackageNestedInput
   }
 
@@ -5690,7 +5963,7 @@ export namespace Prisma {
     price?: string | null
     package_date?: string | null
     total_package: number
-    restaurantId?: number | null
+    restaurantId: number
   }
 
   export type PackageUpdateManyMutationInput = {
@@ -5706,45 +5979,85 @@ export namespace Prisma {
     price?: NullableStringFieldUpdateOperationsInput | string | null
     package_date?: NullableStringFieldUpdateOperationsInput | string | null
     total_package?: IntFieldUpdateOperationsInput | number
-    restaurantId?: NullableIntFieldUpdateOperationsInput | number | null
+    restaurantId?: IntFieldUpdateOperationsInput | number
   }
 
   export type BookingCreateInput = {
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
     user?: UserCreateNestedOneWithoutBookingsInput
     package?: PackageCreateNestedOneWithoutBookingsInput
+    restaurant?: RestaurantCreateNestedOneWithoutBookingInput
   }
 
   export type BookingUncheckedCreateInput = {
     id?: number
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
     userId?: number | null
     packageId?: number | null
+    restaurantId?: number | null
   }
 
   export type BookingUpdateInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutBookingsNestedInput
     package?: PackageUpdateOneWithoutBookingsNestedInput
+    restaurant?: RestaurantUpdateOneWithoutBookingNestedInput
   }
 
   export type BookingUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: NullableIntFieldUpdateOperationsInput | number | null
     packageId?: NullableIntFieldUpdateOperationsInput | number | null
+    restaurantId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type BookingCreateManyInput = {
     id?: number
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
     userId?: number | null
     packageId?: number | null
+    restaurantId?: number | null
   }
 
   export type BookingUpdateManyMutationInput = {
-
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BookingUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: NullableIntFieldUpdateOperationsInput | number | null
     packageId?: NullableIntFieldUpdateOperationsInput | number | null
+    restaurantId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -5788,6 +6101,24 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type EnumRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[]
+    notIn?: $Enums.Role[]
+    not?: NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
+  }
+
+  export type DateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
   export type BookingListRelationFilter = {
     every?: BookingWhereInput
     some?: BookingWhereInput
@@ -5816,6 +6147,9 @@ export namespace Prisma {
     email?: SortOrder
     mobile?: SortOrder
     password?: SortOrder
+    role?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -5829,6 +6163,9 @@ export namespace Prisma {
     email?: SortOrder
     mobile?: SortOrder
     password?: SortOrder
+    role?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -5838,6 +6175,9 @@ export namespace Prisma {
     email?: SortOrder
     mobile?: SortOrder
     password?: SortOrder
+    role?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
@@ -5896,6 +6236,30 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[]
+    notIn?: $Enums.Role[]
+    not?: NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRoleFilter<$PrismaModel>
+    _max?: NestedEnumRoleFilter<$PrismaModel>
+  }
+
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
   export type PackageListRelationFilter = {
     every?: PackageWhereInput
     some?: PackageWhereInput
@@ -5938,20 +6302,9 @@ export namespace Prisma {
     id?: SortOrder
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type RestaurantNullableScalarRelationFilter = {
-    is?: RestaurantWhereInput | null
-    isNot?: RestaurantWhereInput | null
+  export type RestaurantScalarRelationFilter = {
+    is?: RestaurantWhereInput
+    isNot?: RestaurantWhereInput
   }
 
   export type PackageOrderByRelevanceInput = {
@@ -5999,6 +6352,90 @@ export namespace Prisma {
     restaurantId?: SortOrder
   }
 
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type UserNullableScalarRelationFilter = {
+    is?: UserWhereInput | null
+    isNot?: UserWhereInput | null
+  }
+
+  export type PackageNullableScalarRelationFilter = {
+    is?: PackageWhereInput | null
+    isNot?: PackageWhereInput | null
+  }
+
+  export type RestaurantNullableScalarRelationFilter = {
+    is?: RestaurantWhereInput | null
+    isNot?: RestaurantWhereInput | null
+  }
+
+  export type BookingOrderByRelevanceInput = {
+    fields: BookingOrderByRelevanceFieldEnum | BookingOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type BookingCountOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    time?: SortOrder
+    guests?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+    packageId?: SortOrder
+    restaurantId?: SortOrder
+  }
+
+  export type BookingAvgOrderByAggregateInput = {
+    id?: SortOrder
+    guests?: SortOrder
+    userId?: SortOrder
+    packageId?: SortOrder
+    restaurantId?: SortOrder
+  }
+
+  export type BookingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    time?: SortOrder
+    guests?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+    packageId?: SortOrder
+    restaurantId?: SortOrder
+  }
+
+  export type BookingMinOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    time?: SortOrder
+    guests?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+    packageId?: SortOrder
+    restaurantId?: SortOrder
+  }
+
+  export type BookingSumOrderByAggregateInput = {
+    id?: SortOrder
+    guests?: SortOrder
+    userId?: SortOrder
+    packageId?: SortOrder
+    restaurantId?: SortOrder
+  }
+
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | null
@@ -6013,46 +6450,6 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type UserNullableScalarRelationFilter = {
-    is?: UserWhereInput | null
-    isNot?: UserWhereInput | null
-  }
-
-  export type PackageNullableScalarRelationFilter = {
-    is?: PackageWhereInput | null
-    isNot?: PackageWhereInput | null
-  }
-
-  export type BookingCountOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    packageId?: SortOrder
-  }
-
-  export type BookingAvgOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    packageId?: SortOrder
-  }
-
-  export type BookingMaxOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    packageId?: SortOrder
-  }
-
-  export type BookingMinOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    packageId?: SortOrder
-  }
-
-  export type BookingSumOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    packageId?: SortOrder
   }
 
   export type BookingCreateNestedManyWithoutUserInput = {
@@ -6075,6 +6472,14 @@ export namespace Prisma {
 
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
+  }
+
+  export type EnumRoleFieldUpdateOperationsInput = {
+    set?: $Enums.Role
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
   }
 
   export type BookingUpdateManyWithoutUserNestedInput = {
@@ -6120,11 +6525,25 @@ export namespace Prisma {
     connect?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
   }
 
+  export type BookingCreateNestedManyWithoutRestaurantInput = {
+    create?: XOR<BookingCreateWithoutRestaurantInput, BookingUncheckedCreateWithoutRestaurantInput> | BookingCreateWithoutRestaurantInput[] | BookingUncheckedCreateWithoutRestaurantInput[]
+    connectOrCreate?: BookingCreateOrConnectWithoutRestaurantInput | BookingCreateOrConnectWithoutRestaurantInput[]
+    createMany?: BookingCreateManyRestaurantInputEnvelope
+    connect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
+  }
+
   export type PackageUncheckedCreateNestedManyWithoutRestaurantInput = {
     create?: XOR<PackageCreateWithoutRestaurantInput, PackageUncheckedCreateWithoutRestaurantInput> | PackageCreateWithoutRestaurantInput[] | PackageUncheckedCreateWithoutRestaurantInput[]
     connectOrCreate?: PackageCreateOrConnectWithoutRestaurantInput | PackageCreateOrConnectWithoutRestaurantInput[]
     createMany?: PackageCreateManyRestaurantInputEnvelope
     connect?: PackageWhereUniqueInput | PackageWhereUniqueInput[]
+  }
+
+  export type BookingUncheckedCreateNestedManyWithoutRestaurantInput = {
+    create?: XOR<BookingCreateWithoutRestaurantInput, BookingUncheckedCreateWithoutRestaurantInput> | BookingCreateWithoutRestaurantInput[] | BookingUncheckedCreateWithoutRestaurantInput[]
+    connectOrCreate?: BookingCreateOrConnectWithoutRestaurantInput | BookingCreateOrConnectWithoutRestaurantInput[]
+    createMany?: BookingCreateManyRestaurantInputEnvelope
+    connect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
   }
 
   export type PackageUpdateManyWithoutRestaurantNestedInput = {
@@ -6141,6 +6560,20 @@ export namespace Prisma {
     deleteMany?: PackageScalarWhereInput | PackageScalarWhereInput[]
   }
 
+  export type BookingUpdateManyWithoutRestaurantNestedInput = {
+    create?: XOR<BookingCreateWithoutRestaurantInput, BookingUncheckedCreateWithoutRestaurantInput> | BookingCreateWithoutRestaurantInput[] | BookingUncheckedCreateWithoutRestaurantInput[]
+    connectOrCreate?: BookingCreateOrConnectWithoutRestaurantInput | BookingCreateOrConnectWithoutRestaurantInput[]
+    upsert?: BookingUpsertWithWhereUniqueWithoutRestaurantInput | BookingUpsertWithWhereUniqueWithoutRestaurantInput[]
+    createMany?: BookingCreateManyRestaurantInputEnvelope
+    set?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
+    disconnect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
+    delete?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
+    connect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
+    update?: BookingUpdateWithWhereUniqueWithoutRestaurantInput | BookingUpdateWithWhereUniqueWithoutRestaurantInput[]
+    updateMany?: BookingUpdateManyWithWhereWithoutRestaurantInput | BookingUpdateManyWithWhereWithoutRestaurantInput[]
+    deleteMany?: BookingScalarWhereInput | BookingScalarWhereInput[]
+  }
+
   export type PackageUncheckedUpdateManyWithoutRestaurantNestedInput = {
     create?: XOR<PackageCreateWithoutRestaurantInput, PackageUncheckedCreateWithoutRestaurantInput> | PackageCreateWithoutRestaurantInput[] | PackageUncheckedCreateWithoutRestaurantInput[]
     connectOrCreate?: PackageCreateOrConnectWithoutRestaurantInput | PackageCreateOrConnectWithoutRestaurantInput[]
@@ -6153,6 +6586,20 @@ export namespace Prisma {
     update?: PackageUpdateWithWhereUniqueWithoutRestaurantInput | PackageUpdateWithWhereUniqueWithoutRestaurantInput[]
     updateMany?: PackageUpdateManyWithWhereWithoutRestaurantInput | PackageUpdateManyWithWhereWithoutRestaurantInput[]
     deleteMany?: PackageScalarWhereInput | PackageScalarWhereInput[]
+  }
+
+  export type BookingUncheckedUpdateManyWithoutRestaurantNestedInput = {
+    create?: XOR<BookingCreateWithoutRestaurantInput, BookingUncheckedCreateWithoutRestaurantInput> | BookingCreateWithoutRestaurantInput[] | BookingUncheckedCreateWithoutRestaurantInput[]
+    connectOrCreate?: BookingCreateOrConnectWithoutRestaurantInput | BookingCreateOrConnectWithoutRestaurantInput[]
+    upsert?: BookingUpsertWithWhereUniqueWithoutRestaurantInput | BookingUpsertWithWhereUniqueWithoutRestaurantInput[]
+    createMany?: BookingCreateManyRestaurantInputEnvelope
+    set?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
+    disconnect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
+    delete?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
+    connect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
+    update?: BookingUpdateWithWhereUniqueWithoutRestaurantInput | BookingUpdateWithWhereUniqueWithoutRestaurantInput[]
+    updateMany?: BookingUpdateManyWithWhereWithoutRestaurantInput | BookingUpdateManyWithWhereWithoutRestaurantInput[]
+    deleteMany?: BookingScalarWhereInput | BookingScalarWhereInput[]
   }
 
   export type BookingCreateNestedManyWithoutPackageInput = {
@@ -6189,22 +6636,12 @@ export namespace Prisma {
     deleteMany?: BookingScalarWhereInput | BookingScalarWhereInput[]
   }
 
-  export type RestaurantUpdateOneWithoutPackagesNestedInput = {
+  export type RestaurantUpdateOneRequiredWithoutPackagesNestedInput = {
     create?: XOR<RestaurantCreateWithoutPackagesInput, RestaurantUncheckedCreateWithoutPackagesInput>
     connectOrCreate?: RestaurantCreateOrConnectWithoutPackagesInput
     upsert?: RestaurantUpsertWithoutPackagesInput
-    disconnect?: RestaurantWhereInput | boolean
-    delete?: RestaurantWhereInput | boolean
     connect?: RestaurantWhereUniqueInput
     update?: XOR<XOR<RestaurantUpdateToOneWithWhereWithoutPackagesInput, RestaurantUpdateWithoutPackagesInput>, RestaurantUncheckedUpdateWithoutPackagesInput>
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type BookingUncheckedUpdateManyWithoutPackageNestedInput = {
@@ -6233,6 +6670,12 @@ export namespace Prisma {
     connect?: PackageWhereUniqueInput
   }
 
+  export type RestaurantCreateNestedOneWithoutBookingInput = {
+    create?: XOR<RestaurantCreateWithoutBookingInput, RestaurantUncheckedCreateWithoutBookingInput>
+    connectOrCreate?: RestaurantCreateOrConnectWithoutBookingInput
+    connect?: RestaurantWhereUniqueInput
+  }
+
   export type UserUpdateOneWithoutBookingsNestedInput = {
     create?: XOR<UserCreateWithoutBookingsInput, UserUncheckedCreateWithoutBookingsInput>
     connectOrCreate?: UserCreateOrConnectWithoutBookingsInput
@@ -6251,6 +6694,24 @@ export namespace Prisma {
     delete?: PackageWhereInput | boolean
     connect?: PackageWhereUniqueInput
     update?: XOR<XOR<PackageUpdateToOneWithWhereWithoutBookingsInput, PackageUpdateWithoutBookingsInput>, PackageUncheckedUpdateWithoutBookingsInput>
+  }
+
+  export type RestaurantUpdateOneWithoutBookingNestedInput = {
+    create?: XOR<RestaurantCreateWithoutBookingInput, RestaurantUncheckedCreateWithoutBookingInput>
+    connectOrCreate?: RestaurantCreateOrConnectWithoutBookingInput
+    upsert?: RestaurantUpsertWithoutBookingInput
+    disconnect?: RestaurantWhereInput | boolean
+    delete?: RestaurantWhereInput | boolean
+    connect?: RestaurantWhereUniqueInput
+    update?: XOR<XOR<RestaurantUpdateToOneWithWhereWithoutBookingInput, RestaurantUpdateWithoutBookingInput>, RestaurantUncheckedUpdateWithoutBookingInput>
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -6292,6 +6753,24 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     search?: string
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedEnumRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[]
+    notIn?: $Enums.Role[]
+    not?: NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
+  }
+
+  export type NestedDateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -6368,6 +6847,30 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[]
+    notIn?: $Enums.Role[]
+    not?: NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRoleFilter<$PrismaModel>
+    _max?: NestedEnumRoleFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | null
@@ -6396,12 +6899,24 @@ export namespace Prisma {
   }
 
   export type BookingCreateWithoutUserInput = {
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
     package?: PackageCreateNestedOneWithoutBookingsInput
+    restaurant?: RestaurantCreateNestedOneWithoutBookingInput
   }
 
   export type BookingUncheckedCreateWithoutUserInput = {
     id?: number
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
     packageId?: number | null
+    restaurantId?: number | null
   }
 
   export type BookingCreateOrConnectWithoutUserInput = {
@@ -6435,8 +6950,14 @@ export namespace Prisma {
     OR?: BookingScalarWhereInput[]
     NOT?: BookingScalarWhereInput | BookingScalarWhereInput[]
     id?: IntFilter<"Booking"> | number
+    date?: DateTimeFilter<"Booking"> | Date | string
+    time?: StringFilter<"Booking"> | string
+    guests?: IntFilter<"Booking"> | number
+    status?: StringFilter<"Booking"> | string
+    createdAt?: DateTimeFilter<"Booking"> | Date | string
     userId?: IntNullableFilter<"Booking"> | number | null
     packageId?: IntNullableFilter<"Booking"> | number | null
+    restaurantId?: IntNullableFilter<"Booking"> | number | null
   }
 
   export type PackageCreateWithoutRestaurantInput = {
@@ -6466,6 +6987,37 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type BookingCreateWithoutRestaurantInput = {
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
+    user?: UserCreateNestedOneWithoutBookingsInput
+    package?: PackageCreateNestedOneWithoutBookingsInput
+  }
+
+  export type BookingUncheckedCreateWithoutRestaurantInput = {
+    id?: number
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
+    userId?: number | null
+    packageId?: number | null
+  }
+
+  export type BookingCreateOrConnectWithoutRestaurantInput = {
+    where: BookingWhereUniqueInput
+    create: XOR<BookingCreateWithoutRestaurantInput, BookingUncheckedCreateWithoutRestaurantInput>
+  }
+
+  export type BookingCreateManyRestaurantInputEnvelope = {
+    data: BookingCreateManyRestaurantInput | BookingCreateManyRestaurantInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PackageUpsertWithWhereUniqueWithoutRestaurantInput = {
     where: PackageWhereUniqueInput
     update: XOR<PackageUpdateWithoutRestaurantInput, PackageUncheckedUpdateWithoutRestaurantInput>
@@ -6491,16 +7043,44 @@ export namespace Prisma {
     price?: StringNullableFilter<"Package"> | string | null
     package_date?: StringNullableFilter<"Package"> | string | null
     total_package?: IntFilter<"Package"> | number
-    restaurantId?: IntNullableFilter<"Package"> | number | null
+    restaurantId?: IntFilter<"Package"> | number
+  }
+
+  export type BookingUpsertWithWhereUniqueWithoutRestaurantInput = {
+    where: BookingWhereUniqueInput
+    update: XOR<BookingUpdateWithoutRestaurantInput, BookingUncheckedUpdateWithoutRestaurantInput>
+    create: XOR<BookingCreateWithoutRestaurantInput, BookingUncheckedCreateWithoutRestaurantInput>
+  }
+
+  export type BookingUpdateWithWhereUniqueWithoutRestaurantInput = {
+    where: BookingWhereUniqueInput
+    data: XOR<BookingUpdateWithoutRestaurantInput, BookingUncheckedUpdateWithoutRestaurantInput>
+  }
+
+  export type BookingUpdateManyWithWhereWithoutRestaurantInput = {
+    where: BookingScalarWhereInput
+    data: XOR<BookingUpdateManyMutationInput, BookingUncheckedUpdateManyWithoutRestaurantInput>
   }
 
   export type BookingCreateWithoutPackageInput = {
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
     user?: UserCreateNestedOneWithoutBookingsInput
+    restaurant?: RestaurantCreateNestedOneWithoutBookingInput
   }
 
   export type BookingUncheckedCreateWithoutPackageInput = {
     id?: number
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
     userId?: number | null
+    restaurantId?: number | null
   }
 
   export type BookingCreateOrConnectWithoutPackageInput = {
@@ -6516,12 +7096,14 @@ export namespace Prisma {
   export type RestaurantCreateWithoutPackagesInput = {
     name?: string | null
     address?: string | null
+    booking?: BookingCreateNestedManyWithoutRestaurantInput
   }
 
   export type RestaurantUncheckedCreateWithoutPackagesInput = {
     id?: number
     name?: string | null
     address?: string | null
+    booking?: BookingUncheckedCreateNestedManyWithoutRestaurantInput
   }
 
   export type RestaurantCreateOrConnectWithoutPackagesInput = {
@@ -6559,12 +7141,14 @@ export namespace Prisma {
   export type RestaurantUpdateWithoutPackagesInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    booking?: BookingUpdateManyWithoutRestaurantNestedInput
   }
 
   export type RestaurantUncheckedUpdateWithoutPackagesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    booking?: BookingUncheckedUpdateManyWithoutRestaurantNestedInput
   }
 
   export type UserCreateWithoutBookingsInput = {
@@ -6573,6 +7157,9 @@ export namespace Prisma {
     email?: string | null
     mobile?: string | null
     password?: string | null
+    role?: $Enums.Role
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type UserUncheckedCreateWithoutBookingsInput = {
@@ -6582,6 +7169,9 @@ export namespace Prisma {
     email?: string | null
     mobile?: string | null
     password?: string | null
+    role?: $Enums.Role
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type UserCreateOrConnectWithoutBookingsInput = {
@@ -6594,7 +7184,7 @@ export namespace Prisma {
     price?: string | null
     package_date?: string | null
     total_package: number
-    restaurant?: RestaurantCreateNestedOneWithoutPackagesInput
+    restaurant: RestaurantCreateNestedOneWithoutPackagesInput
   }
 
   export type PackageUncheckedCreateWithoutBookingsInput = {
@@ -6603,12 +7193,30 @@ export namespace Prisma {
     price?: string | null
     package_date?: string | null
     total_package: number
-    restaurantId?: number | null
+    restaurantId: number
   }
 
   export type PackageCreateOrConnectWithoutBookingsInput = {
     where: PackageWhereUniqueInput
     create: XOR<PackageCreateWithoutBookingsInput, PackageUncheckedCreateWithoutBookingsInput>
+  }
+
+  export type RestaurantCreateWithoutBookingInput = {
+    name?: string | null
+    address?: string | null
+    packages?: PackageCreateNestedManyWithoutRestaurantInput
+  }
+
+  export type RestaurantUncheckedCreateWithoutBookingInput = {
+    id?: number
+    name?: string | null
+    address?: string | null
+    packages?: PackageUncheckedCreateNestedManyWithoutRestaurantInput
+  }
+
+  export type RestaurantCreateOrConnectWithoutBookingInput = {
+    where: RestaurantWhereUniqueInput
+    create: XOR<RestaurantCreateWithoutBookingInput, RestaurantUncheckedCreateWithoutBookingInput>
   }
 
   export type UserUpsertWithoutBookingsInput = {
@@ -6628,6 +7236,9 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     mobile?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserUncheckedUpdateWithoutBookingsInput = {
@@ -6637,6 +7248,9 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     mobile?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PackageUpsertWithoutBookingsInput = {
@@ -6655,7 +7269,7 @@ export namespace Prisma {
     price?: NullableStringFieldUpdateOperationsInput | string | null
     package_date?: NullableStringFieldUpdateOperationsInput | string | null
     total_package?: IntFieldUpdateOperationsInput | number
-    restaurant?: RestaurantUpdateOneWithoutPackagesNestedInput
+    restaurant?: RestaurantUpdateOneRequiredWithoutPackagesNestedInput
   }
 
   export type PackageUncheckedUpdateWithoutBookingsInput = {
@@ -6664,26 +7278,74 @@ export namespace Prisma {
     price?: NullableStringFieldUpdateOperationsInput | string | null
     package_date?: NullableStringFieldUpdateOperationsInput | string | null
     total_package?: IntFieldUpdateOperationsInput | number
-    restaurantId?: NullableIntFieldUpdateOperationsInput | number | null
+    restaurantId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type RestaurantUpsertWithoutBookingInput = {
+    update: XOR<RestaurantUpdateWithoutBookingInput, RestaurantUncheckedUpdateWithoutBookingInput>
+    create: XOR<RestaurantCreateWithoutBookingInput, RestaurantUncheckedCreateWithoutBookingInput>
+    where?: RestaurantWhereInput
+  }
+
+  export type RestaurantUpdateToOneWithWhereWithoutBookingInput = {
+    where?: RestaurantWhereInput
+    data: XOR<RestaurantUpdateWithoutBookingInput, RestaurantUncheckedUpdateWithoutBookingInput>
+  }
+
+  export type RestaurantUpdateWithoutBookingInput = {
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    packages?: PackageUpdateManyWithoutRestaurantNestedInput
+  }
+
+  export type RestaurantUncheckedUpdateWithoutBookingInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    packages?: PackageUncheckedUpdateManyWithoutRestaurantNestedInput
   }
 
   export type BookingCreateManyUserInput = {
     id?: number
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
     packageId?: number | null
+    restaurantId?: number | null
   }
 
   export type BookingUpdateWithoutUserInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     package?: PackageUpdateOneWithoutBookingsNestedInput
+    restaurant?: RestaurantUpdateOneWithoutBookingNestedInput
   }
 
   export type BookingUncheckedUpdateWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     packageId?: NullableIntFieldUpdateOperationsInput | number | null
+    restaurantId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type BookingUncheckedUpdateManyWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     packageId?: NullableIntFieldUpdateOperationsInput | number | null
+    restaurantId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type PackageCreateManyRestaurantInput = {
@@ -6692,6 +7354,17 @@ export namespace Prisma {
     price?: string | null
     package_date?: string | null
     total_package: number
+  }
+
+  export type BookingCreateManyRestaurantInput = {
+    id?: number
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
+    userId?: number | null
+    packageId?: number | null
   }
 
   export type PackageUpdateWithoutRestaurantInput = {
@@ -6719,23 +7392,79 @@ export namespace Prisma {
     total_package?: IntFieldUpdateOperationsInput | number
   }
 
+  export type BookingUpdateWithoutRestaurantInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutBookingsNestedInput
+    package?: PackageUpdateOneWithoutBookingsNestedInput
+  }
+
+  export type BookingUncheckedUpdateWithoutRestaurantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    packageId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type BookingUncheckedUpdateManyWithoutRestaurantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    packageId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
   export type BookingCreateManyPackageInput = {
     id?: number
+    date: Date | string
+    time: string
+    guests: number
+    status?: string
+    createdAt?: Date | string
     userId?: number | null
+    restaurantId?: number | null
   }
 
   export type BookingUpdateWithoutPackageInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutBookingsNestedInput
+    restaurant?: RestaurantUpdateOneWithoutBookingNestedInput
   }
 
   export type BookingUncheckedUpdateWithoutPackageInput = {
     id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: NullableIntFieldUpdateOperationsInput | number | null
+    restaurantId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type BookingUncheckedUpdateManyWithoutPackageInput = {
     id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    time?: StringFieldUpdateOperationsInput | string
+    guests?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: NullableIntFieldUpdateOperationsInput | number | null
+    restaurantId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
 

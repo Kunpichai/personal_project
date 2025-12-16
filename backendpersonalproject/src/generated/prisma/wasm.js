@@ -99,7 +99,10 @@ exports.Prisma.UserScalarFieldEnum = {
   lastName: 'lastName',
   email: 'email',
   mobile: 'mobile',
-  password: 'password'
+  password: 'password',
+  role: 'role',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.RestaurantScalarFieldEnum = {
@@ -119,8 +122,14 @@ exports.Prisma.PackageScalarFieldEnum = {
 
 exports.Prisma.BookingScalarFieldEnum = {
   id: 'id',
+  date: 'date',
+  time: 'time',
+  guests: 'guests',
+  status: 'status',
+  createdAt: 'createdAt',
   userId: 'userId',
-  packageId: 'packageId'
+  packageId: 'packageId',
+  restaurantId: 'restaurantId'
 };
 
 exports.Prisma.SortOrder = {
@@ -152,6 +161,14 @@ exports.Prisma.PackageOrderByRelevanceFieldEnum = {
   package_date: 'package_date'
 };
 
+exports.Prisma.BookingOrderByRelevanceFieldEnum = {
+  time: 'time',
+  status: 'status'
+};
+exports.Role = exports.$Enums.Role = {
+  ADMIN: 'ADMIN',
+  USER: 'USER'
+};
 
 exports.Prisma.ModelName = {
   User: 'User',
@@ -170,7 +187,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\MSI i7\\OneDrive\\Desktop\\CC21\\personal project\\project1\\backendpersonalproject\\src\\generated\\prisma",
+      "value": "C:\\Users\\MSI i7\\OneDrive\\Desktop\\CC21\\personal project\\backendpersonalproject\\src\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -184,7 +201,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\MSI i7\\OneDrive\\Desktop\\CC21\\personal project\\project1\\backendpersonalproject\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\MSI i7\\OneDrive\\Desktop\\CC21\\personal project\\backendpersonalproject\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
@@ -206,13 +223,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel User {\n  id        Int       @id @default(autoincrement())\n  firstName String\n  lastName  String\n  email     String?   @unique\n  mobile    String?   @unique\n  password  String?\n  bookings  Booking[]\n}\n\nmodel Restaurant {\n  id       Int       @id @default(autoincrement())\n  name     String?\n  address  String?\n  packages Package[]\n}\n\nmodel Package {\n  id            Int         @id @default(autoincrement())\n  name          String?\n  price         String?\n  package_date  String?\n  total_package Int\n  bookings      Booking[]\n  restaurant    Restaurant? @relation(fields: [restaurantId], references: [id])\n  restaurantId  Int?\n}\n\nmodel Booking {\n  id        Int      @id @default(autoincrement())\n  user      User?    @relation(fields: [userId], references: [id])\n  userId    Int?\n  package   Package? @relation(fields: [packageId], references: [id])\n  packageId Int?\n}\n",
-  "inlineSchemaHash": "71cd7a980e2b24837707755e000219afe2d5999621e7d48ac33b058289852ef7",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nenum Role {\n  ADMIN\n  USER\n}\n\nmodel User {\n  id        Int       @id @default(autoincrement())\n  firstName String\n  lastName  String\n  email     String?   @unique\n  mobile    String?   @unique\n  password  String?\n  role      Role      @default(USER)\n  createdAt DateTime  @default(now())\n  updatedAt DateTime  @default(now()) @updatedAt\n  bookings  Booking[]\n}\n\nmodel Restaurant {\n  id       Int       @id @default(autoincrement())\n  name     String?\n  address  String?\n  packages Package[]\n  booking  Booking[]\n}\n\nmodel Package {\n  id            Int        @id @default(autoincrement())\n  name          String?\n  price         String?\n  package_date  String?\n  total_package Int\n  bookings      Booking[]\n  restaurant    Restaurant @relation(fields: [restaurantId], references: [id])\n  restaurantId  Int\n}\n\nmodel Booking {\n  id           Int         @id @default(autoincrement())\n  date         DateTime\n  time         String\n  guests       Int\n  status       String      @default(\"Confirmed\")\n  createdAt    DateTime    @default(now())\n  user         User?       @relation(fields: [userId], references: [id])\n  userId       Int?\n  package      Package?    @relation(fields: [packageId], references: [id])\n  packageId    Int?\n  restaurant   Restaurant? @relation(fields: [restaurantId], references: [id])\n  restaurantId Int?\n}\n",
+  "inlineSchemaHash": "815669f90824f621206805cc9f2eb5840e4ea383573c2d53e8849088247b3e6d",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"firstName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lastName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"mobile\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"bookings\",\"kind\":\"object\",\"type\":\"Booking\",\"relationName\":\"BookingToUser\"}],\"dbName\":null},\"Restaurant\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"address\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"packages\",\"kind\":\"object\",\"type\":\"Package\",\"relationName\":\"PackageToRestaurant\"}],\"dbName\":null},\"Package\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"price\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"package_date\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"total_package\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"bookings\",\"kind\":\"object\",\"type\":\"Booking\",\"relationName\":\"BookingToPackage\"},{\"name\":\"restaurant\",\"kind\":\"object\",\"type\":\"Restaurant\",\"relationName\":\"PackageToRestaurant\"},{\"name\":\"restaurantId\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null},\"Booking\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"BookingToUser\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"package\",\"kind\":\"object\",\"type\":\"Package\",\"relationName\":\"BookingToPackage\"},{\"name\":\"packageId\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"firstName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lastName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"mobile\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"role\",\"kind\":\"enum\",\"type\":\"Role\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"bookings\",\"kind\":\"object\",\"type\":\"Booking\",\"relationName\":\"BookingToUser\"}],\"dbName\":null},\"Restaurant\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"address\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"packages\",\"kind\":\"object\",\"type\":\"Package\",\"relationName\":\"PackageToRestaurant\"},{\"name\":\"booking\",\"kind\":\"object\",\"type\":\"Booking\",\"relationName\":\"BookingToRestaurant\"}],\"dbName\":null},\"Package\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"price\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"package_date\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"total_package\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"bookings\",\"kind\":\"object\",\"type\":\"Booking\",\"relationName\":\"BookingToPackage\"},{\"name\":\"restaurant\",\"kind\":\"object\",\"type\":\"Restaurant\",\"relationName\":\"PackageToRestaurant\"},{\"name\":\"restaurantId\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null},\"Booking\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"date\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"time\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"guests\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"status\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"BookingToUser\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"package\",\"kind\":\"object\",\"type\":\"Package\",\"relationName\":\"BookingToPackage\"},{\"name\":\"packageId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"restaurant\",\"kind\":\"object\",\"type\":\"Restaurant\",\"relationName\":\"BookingToRestaurant\"},{\"name\":\"restaurantId\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),
