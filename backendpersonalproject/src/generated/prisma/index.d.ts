@@ -2277,18 +2277,27 @@ export namespace Prisma {
     id: number | null
     name: string | null
     address: string | null
+    cuisine: string | null
+    image: string | null
+    description: string | null
   }
 
   export type RestaurantMaxAggregateOutputType = {
     id: number | null
     name: string | null
     address: string | null
+    cuisine: string | null
+    image: string | null
+    description: string | null
   }
 
   export type RestaurantCountAggregateOutputType = {
     id: number
     name: number
     address: number
+    cuisine: number
+    image: number
+    description: number
     _all: number
   }
 
@@ -2305,18 +2314,27 @@ export namespace Prisma {
     id?: true
     name?: true
     address?: true
+    cuisine?: true
+    image?: true
+    description?: true
   }
 
   export type RestaurantMaxAggregateInputType = {
     id?: true
     name?: true
     address?: true
+    cuisine?: true
+    image?: true
+    description?: true
   }
 
   export type RestaurantCountAggregateInputType = {
     id?: true
     name?: true
     address?: true
+    cuisine?: true
+    image?: true
+    description?: true
     _all?: true
   }
 
@@ -2410,6 +2428,9 @@ export namespace Prisma {
     id: number
     name: string | null
     address: string | null
+    cuisine: string | null
+    image: string | null
+    description: string | null
     _count: RestaurantCountAggregateOutputType | null
     _avg: RestaurantAvgAggregateOutputType | null
     _sum: RestaurantSumAggregateOutputType | null
@@ -2435,6 +2456,9 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     address?: boolean
+    cuisine?: boolean
+    image?: boolean
+    description?: boolean
     packages?: boolean | Restaurant$packagesArgs<ExtArgs>
     booking?: boolean | Restaurant$bookingArgs<ExtArgs>
     _count?: boolean | RestaurantCountOutputTypeDefaultArgs<ExtArgs>
@@ -2446,9 +2470,12 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     address?: boolean
+    cuisine?: boolean
+    image?: boolean
+    description?: boolean
   }
 
-  export type RestaurantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "address", ExtArgs["result"]["restaurant"]>
+  export type RestaurantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "address" | "cuisine" | "image" | "description", ExtArgs["result"]["restaurant"]>
   export type RestaurantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     packages?: boolean | Restaurant$packagesArgs<ExtArgs>
     booking?: boolean | Restaurant$bookingArgs<ExtArgs>
@@ -2465,6 +2492,9 @@ export namespace Prisma {
       id: number
       name: string | null
       address: string | null
+      cuisine: string | null
+      image: string | null
+      description: string | null
     }, ExtArgs["result"]["restaurant"]>
     composites: {}
   }
@@ -2839,6 +2869,9 @@ export namespace Prisma {
     readonly id: FieldRef<"Restaurant", 'Int'>
     readonly name: FieldRef<"Restaurant", 'String'>
     readonly address: FieldRef<"Restaurant", 'String'>
+    readonly cuisine: FieldRef<"Restaurant", 'String'>
+    readonly image: FieldRef<"Restaurant", 'String'>
+    readonly description: FieldRef<"Restaurant", 'String'>
   }
     
 
@@ -5380,7 +5413,10 @@ export namespace Prisma {
   export const RestaurantScalarFieldEnum: {
     id: 'id',
     name: 'name',
-    address: 'address'
+    address: 'address',
+    cuisine: 'cuisine',
+    image: 'image',
+    description: 'description'
   };
 
   export type RestaurantScalarFieldEnum = (typeof RestaurantScalarFieldEnum)[keyof typeof RestaurantScalarFieldEnum]
@@ -5442,7 +5478,10 @@ export namespace Prisma {
 
   export const RestaurantOrderByRelevanceFieldEnum: {
     name: 'name',
-    address: 'address'
+    address: 'address',
+    cuisine: 'cuisine',
+    image: 'image',
+    description: 'description'
   };
 
   export type RestaurantOrderByRelevanceFieldEnum = (typeof RestaurantOrderByRelevanceFieldEnum)[keyof typeof RestaurantOrderByRelevanceFieldEnum]
@@ -5593,6 +5632,9 @@ export namespace Prisma {
     id?: IntFilter<"Restaurant"> | number
     name?: StringNullableFilter<"Restaurant"> | string | null
     address?: StringNullableFilter<"Restaurant"> | string | null
+    cuisine?: StringNullableFilter<"Restaurant"> | string | null
+    image?: StringNullableFilter<"Restaurant"> | string | null
+    description?: StringNullableFilter<"Restaurant"> | string | null
     packages?: PackageListRelationFilter
     booking?: BookingListRelationFilter
   }
@@ -5601,6 +5643,9 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
+    cuisine?: SortOrderInput | SortOrder
+    image?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
     packages?: PackageOrderByRelationAggregateInput
     booking?: BookingOrderByRelationAggregateInput
     _relevance?: RestaurantOrderByRelevanceInput
@@ -5613,6 +5658,9 @@ export namespace Prisma {
     NOT?: RestaurantWhereInput | RestaurantWhereInput[]
     name?: StringNullableFilter<"Restaurant"> | string | null
     address?: StringNullableFilter<"Restaurant"> | string | null
+    cuisine?: StringNullableFilter<"Restaurant"> | string | null
+    image?: StringNullableFilter<"Restaurant"> | string | null
+    description?: StringNullableFilter<"Restaurant"> | string | null
     packages?: PackageListRelationFilter
     booking?: BookingListRelationFilter
   }, "id">
@@ -5621,6 +5669,9 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
+    cuisine?: SortOrderInput | SortOrder
+    image?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
     _count?: RestaurantCountOrderByAggregateInput
     _avg?: RestaurantAvgOrderByAggregateInput
     _max?: RestaurantMaxOrderByAggregateInput
@@ -5635,6 +5686,9 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Restaurant"> | number
     name?: StringNullableWithAggregatesFilter<"Restaurant"> | string | null
     address?: StringNullableWithAggregatesFilter<"Restaurant"> | string | null
+    cuisine?: StringNullableWithAggregatesFilter<"Restaurant"> | string | null
+    image?: StringNullableWithAggregatesFilter<"Restaurant"> | string | null
+    description?: StringNullableWithAggregatesFilter<"Restaurant"> | string | null
   }
 
   export type PackageWhereInput = {
@@ -5875,6 +5929,9 @@ export namespace Prisma {
   export type RestaurantCreateInput = {
     name?: string | null
     address?: string | null
+    cuisine?: string | null
+    image?: string | null
+    description?: string | null
     packages?: PackageCreateNestedManyWithoutRestaurantInput
     booking?: BookingCreateNestedManyWithoutRestaurantInput
   }
@@ -5883,6 +5940,9 @@ export namespace Prisma {
     id?: number
     name?: string | null
     address?: string | null
+    cuisine?: string | null
+    image?: string | null
+    description?: string | null
     packages?: PackageUncheckedCreateNestedManyWithoutRestaurantInput
     booking?: BookingUncheckedCreateNestedManyWithoutRestaurantInput
   }
@@ -5890,6 +5950,9 @@ export namespace Prisma {
   export type RestaurantUpdateInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    cuisine?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     packages?: PackageUpdateManyWithoutRestaurantNestedInput
     booking?: BookingUpdateManyWithoutRestaurantNestedInput
   }
@@ -5898,6 +5961,9 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    cuisine?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     packages?: PackageUncheckedUpdateManyWithoutRestaurantNestedInput
     booking?: BookingUncheckedUpdateManyWithoutRestaurantNestedInput
   }
@@ -5906,17 +5972,26 @@ export namespace Prisma {
     id?: number
     name?: string | null
     address?: string | null
+    cuisine?: string | null
+    image?: string | null
+    description?: string | null
   }
 
   export type RestaurantUpdateManyMutationInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    cuisine?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type RestaurantUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    cuisine?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PackageCreateInput = {
@@ -6280,6 +6355,9 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     address?: SortOrder
+    cuisine?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
   }
 
   export type RestaurantAvgOrderByAggregateInput = {
@@ -6290,12 +6368,18 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     address?: SortOrder
+    cuisine?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
   }
 
   export type RestaurantMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
     address?: SortOrder
+    cuisine?: SortOrder
+    image?: SortOrder
+    description?: SortOrder
   }
 
   export type RestaurantSumOrderByAggregateInput = {
@@ -7096,6 +7180,9 @@ export namespace Prisma {
   export type RestaurantCreateWithoutPackagesInput = {
     name?: string | null
     address?: string | null
+    cuisine?: string | null
+    image?: string | null
+    description?: string | null
     booking?: BookingCreateNestedManyWithoutRestaurantInput
   }
 
@@ -7103,6 +7190,9 @@ export namespace Prisma {
     id?: number
     name?: string | null
     address?: string | null
+    cuisine?: string | null
+    image?: string | null
+    description?: string | null
     booking?: BookingUncheckedCreateNestedManyWithoutRestaurantInput
   }
 
@@ -7141,6 +7231,9 @@ export namespace Prisma {
   export type RestaurantUpdateWithoutPackagesInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    cuisine?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     booking?: BookingUpdateManyWithoutRestaurantNestedInput
   }
 
@@ -7148,6 +7241,9 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    cuisine?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     booking?: BookingUncheckedUpdateManyWithoutRestaurantNestedInput
   }
 
@@ -7204,6 +7300,9 @@ export namespace Prisma {
   export type RestaurantCreateWithoutBookingInput = {
     name?: string | null
     address?: string | null
+    cuisine?: string | null
+    image?: string | null
+    description?: string | null
     packages?: PackageCreateNestedManyWithoutRestaurantInput
   }
 
@@ -7211,6 +7310,9 @@ export namespace Prisma {
     id?: number
     name?: string | null
     address?: string | null
+    cuisine?: string | null
+    image?: string | null
+    description?: string | null
     packages?: PackageUncheckedCreateNestedManyWithoutRestaurantInput
   }
 
@@ -7295,6 +7397,9 @@ export namespace Prisma {
   export type RestaurantUpdateWithoutBookingInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    cuisine?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     packages?: PackageUpdateManyWithoutRestaurantNestedInput
   }
 
@@ -7302,6 +7407,9 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    cuisine?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     packages?: PackageUncheckedUpdateManyWithoutRestaurantNestedInput
   }
 

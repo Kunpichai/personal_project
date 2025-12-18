@@ -3,7 +3,9 @@ import { MapPin, Clock } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
 export function RestaurantCard({ restaurant }) {
-  const minPrice = Math.min(...restaurant.packages.map((p) => p.price));
+  const minPrice = restaurant.packages?.length > 0 
+    ? Math.min(...restaurant.packages.map((p) => p.price)) 
+    : 0;
 
   return (
     <Link to={`/restaurant/${restaurant.id}`} className="group block">
@@ -30,7 +32,7 @@ export function RestaurantCard({ restaurant }) {
           <div className="flex items-center justify-between pt-4 border-t border-gray-100">
             <div className="flex items-center gap-2 text-gray-500">
               <Clock className="h-4 w-4" />
-              <span className="text-sm">{restaurant.packages.length} packages</span>
+              <span className="text-sm">{restaurant.packages?.length || 0} packages</span>
             </div>
             <div className="text-right">
               <div className="text-xs text-gray-500">Starting from</div>

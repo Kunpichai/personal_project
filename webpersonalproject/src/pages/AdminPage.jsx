@@ -95,7 +95,7 @@ export default function AdminPage() {
                     >
                         <option value="ALL">ALL</option>
                         <option value="Confirmed">สำเร็จ (Confirmed)</option>
-                        <option value="CANCELLED">ยกเลิก (CANCELLED)</option>
+                        <option value="Cancelled">ยกเลิก (Cancelled)</option>
                     </select>
                 </div>
             </div>
@@ -107,7 +107,7 @@ export default function AdminPage() {
                         <tr className="bg-orange-500 text-white">
                             <th className="px-6 py-4 text-left font-semibold uppercase text-sm">ลูกค้า</th>
                             <th className="px-6 py-4 text-left font-semibold uppercase text-sm">ร้านอาหาร & แพ็คเกจ</th>
-                            <th className="px-6 py-4 text-left font-semibold uppercase text-sm">วันที่จอง</th>
+                            <th className="px-6 py-4 text-left font-semibold uppercase text-sm">วันที่ & เวลาจอง</th>
                             <th className="px-6 py-4 text-center font-semibold uppercase text-sm">สถานะ</th>
                             <th className="px-6 py-4 text-center font-semibold uppercase text-sm">จัดการ</th>
                         </tr>
@@ -130,15 +130,26 @@ export default function AdminPage() {
                                         <div className="text-gray-700 font-medium">{booking.restaurant?.name}</div>
                                         <div className="text-orange-600 text-xs">{booking.package?.name}</div>
                                     </td>
-                                    <td className="px-6 py-4 text-sm text-gray-600">
-                                        {booking.date
-                                            ? new Date(booking.date).toLocaleDateString('th-TH')
-                                            : "ไม่มีข้อมูลวันที่"}
+                                    <td className="px-6 py-4 text-sm ">
+                                        <div className="flex flex-col text-sm">
+                                            {/* แสดงวันที่ */}
+                                            <span className="text-gray-700 font-medium">
+                                                {booking.date
+                                                    ? new Date(booking.date).toLocaleDateString('th-TH', {
+                                                        year: 'numeric',
+                                                        month: 'short',
+                                                        day: 'numeric'
+                                                    })
+                                                    : "ไม่มีข้อมูลวันที่"}
+                                            </span>
+                                            {/* แสดงเวลา (ตัวอักษรสีส้มเน้นให้ Admin เห็นง่าย) */}
+                                            <span className="text-orange-600 font-bold text-xs mt-1">
+                                                เวลา: {booking.time || "ไม่ได้ระบุ"} น.
+                                            </span>
+                                        </div>
                                     </td>
                                     <td className="px-6 py-4 text-center">
-                                        <span className={`px-3 py-1 rounded-full text-xs font-bold ${booking.status === 'PENDING' ? 'bg-yellow-100 text-yellow-700' :
-                                            booking.status === 'SUCCESS' ? 'bg-green-100 text-green-700' :
-                                                'bg-red-100 text-red-700'
+                                        <span className={`px-3 py-1 rounded-full text-xs font-bold ${booking.status === 'Confirmed' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                                             }`}>
                                             {booking.status}
                                         </span>
@@ -148,7 +159,7 @@ export default function AdminPage() {
                                             {booking.status === 'Confirmed' && (
                                                 <>
                                                     <button
-                                                        onClick={() => handleUpdateStatus(booking.id || booking.bookingId, 'CANCELLED')}
+                                                        onClick={() => handleUpdateStatus(booking.id || booking.bookingId, 'Cancelled')}
                                                         className="bg-red-500 text-white px-3 py-1 rounded shadow hover:bg-red-600 text-xs transition-transform active:scale-95"
                                                     >
                                                         ยกเลิก

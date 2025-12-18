@@ -33,11 +33,14 @@ model User {
 }
 
 model Restaurant {
-  id       Int       @id @default(autoincrement())
-  name     String?
-  address  String?
-  packages Package[]
-  booking  Booking[]
+  id          Int       @id @default(autoincrement())
+  name        String?
+  address     String?
+  cuisine     String?
+  image       String?
+  description String?
+  packages    Package[]
+  booking     Booking[]
 }
 
 model Package {

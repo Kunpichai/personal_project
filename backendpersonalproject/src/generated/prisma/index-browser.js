@@ -136,7 +136,10 @@ exports.Prisma.UserScalarFieldEnum = {
 exports.Prisma.RestaurantScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  address: 'address'
+  address: 'address',
+  cuisine: 'cuisine',
+  image: 'image',
+  description: 'description'
 };
 
 exports.Prisma.PackageScalarFieldEnum = {
@@ -180,7 +183,10 @@ exports.Prisma.UserOrderByRelevanceFieldEnum = {
 
 exports.Prisma.RestaurantOrderByRelevanceFieldEnum = {
   name: 'name',
-  address: 'address'
+  address: 'address',
+  cuisine: 'cuisine',
+  image: 'image',
+  description: 'description'
 };
 
 exports.Prisma.PackageOrderByRelevanceFieldEnum = {

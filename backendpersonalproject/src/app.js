@@ -11,6 +11,7 @@ import bookingRouter from './routes/booking.route.js';
 import authenticateMiddleware from './middlewares/authenticate.middleware.js';
 import { getBookingHistory } from './controllers/booking.controller.js';
 import adminRouter from './routes/admin.route.js';
+import restaurantRouter from './routes/restaurant.route.js';
 
 
 const app = express();
@@ -23,7 +24,7 @@ app.use(compression())
 
 app.use(express.json())
 
-
+app.use('/api/v1/restaurants', restaurantRouter);
 app.use("/api/v1/booking", bookingRouter)
 app.get('/history', authenticateMiddleware, getBookingHistory);
 app.use("/api/v1", mainRouter )

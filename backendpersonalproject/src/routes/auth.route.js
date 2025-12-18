@@ -12,6 +12,7 @@ authRouter.post('/register', register)
 //login
 authRouter.post('/login',login)
 
-authRouter.get('/me', authenticateMiddleware, getMe)
+
+
 
 export default authRouter;
