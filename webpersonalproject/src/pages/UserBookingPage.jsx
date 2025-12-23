@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import useUserStore from "../stores/userStore";
 import axios from "axios";
 import { toast } from "sonner";
+import { ConfirmDeleteModal } from "../components/ConfirmDeleteModal";
+import { EditBookingModal } from "../components/EditBookingModal";
+import { CancelBookingModal } from "../components/CancelBookingModal";
 
 export default function MyBookingPage() {
     const [bookings, setBookings] = useState([]);
@@ -183,7 +186,7 @@ export default function MyBookingPage() {
                                             </span>
                                             {/* เพิ่มส่วนแสดงเวลาด้านล่างวันที่ */}
                                             <span className="text-orange-600 font-bold text-sm mt-1">
-                                                 เวลา: {booking.time || booking.bookingTime || "ไม่ได้ระบุเวลา"} น.
+                                                เวลา: {booking.time || booking.bookingTime || "ไม่ได้ระบุเวลา"} น.
                                             </span>
                                         </div>
                                     </td>
@@ -245,141 +248,35 @@ export default function MyBookingPage() {
                     </table>
                 </div>
             )}
-            {/* --- Custom Modal UI --- */}
-            {isModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur-[2px] p-4">
-                    <div className="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl transform transition-all scale-100">
-                        <div className="text-center">
-                            {/* ไอคอนเตือนแบบวาดเองด้วย SVG */}
-                            <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-orange-100 mb-4">
-                                <span className="text-orange-600 text-3xl font-bold">!</span>
-                            </div>
+            {/* ยกเลิกbooking  */}
+            <CancelBookingModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onConfirm={() => {
+                    handleCancel(selectedBookingId);
+                    setIsModalOpen(false);
+                }}
+            />
+            {/* การแก้ไขbooking  */}
+            <EditBookingModal
+                isOpen={isEditModalOpen}
+                onClose={() => setIsEditModalOpen(false)}
+                editData={editData}
+                setEditData={setEditData}
+                onUpdate={handleUpdate}
+            />
 
-                            <h3 className="text-xl font-bold text-gray-900 mb-2">ยืนยันการยกเลิก?</h3>
-                            <p className="text-gray-500 mb-6">คุณแน่ใจใช่ไหมที่จะยกเลิกการจองนี้? ข้อมูลนี้จะไม่สามารถกู้คืนได้</p>
-
-                            <div className="flex flex-col gap-3">
-                                <button
-                                    onClick={() => {
-                                        handleCancel(selectedBookingId);
-                                        setIsModalOpen(false);
-                                    }}
-                                    className="w-full bg-orange-500 text-white font-bold py-3 rounded-xl hover:bg-orange-600 transition-colors shadow-lg shadow-orange-200"
-                                >
-                                    ใช่, ฉันต้องการยกเลิก
-                                </button>
-                                <button
-                                    onClick={() => setIsModalOpen(false)}
-                                    className="w-full bg-gray-100 text-gray-600 font-bold py-3 rounded-xl hover:bg-gray-200 transition-colors"
-                                >
-                                    กลับไปหน้าเดิม
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            {/* --- Custom Modal สำหรับการลบประวัติ --- */}
-            {isDeleteModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur-[2px] p-4">
-                    <div className="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl border border-gray-100 transform transition-all scale-100">
-                        <div className="text-center">
-                            {/* ไอคอนถังขยะหรือเครื่องหมายแจ้งเตือนสีเทา/แดง */}
-                            <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-50 mb-4">
-                                <span className="text-red-500 text-3xl font-bold">!</span>
-                            </div>
-
-                            <h3 className="text-xl font-bold text-gray-900 mb-2">ลบประวัติการจอง?</h3>
-                            <p className="text-gray-500 mb-6">คุณแน่ใจใช่ไหมที่จะลบข้อมูลนี้ออกจากรายการ? การกระทำนี้ไม่สามารถย้อนกลับได้</p>
-
-                            <div className="flex flex-col gap-3">
-                                <button
-                                    onClick={() => {
-                                        handleDelete(deleteTargetId);
-                                        setIsDeleteModalOpen(false);
-                                    }}
-                                    className="w-full bg-gray-800 text-white font-bold py-3 rounded-xl hover:bg-black transition-colors shadow-lg"
-                                >
-                                    ยืนยันการลบ
-                                </button>
-                                <button
-                                    onClick={() => setIsDeleteModalOpen(false)}
-                                    className="w-full bg-gray-100 text-gray-600 font-bold py-3 rounded-xl hover:bg-gray-200 transition-colors"
-                                >
-                                    ยกเลิก
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
-            {isEditModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4">
-                    <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">
-                        <h3 className="text-xl font-bold text-gray-900 mb-6">แก้ไขรายละเอียดการจอง</h3>
-
-                        <div className="space-y-4">
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">วันที่</label>
-                                <input
-                                    type="date"
-                                    className="w-full border rounded-xl px-4 py-2 outline-none focus:ring-2 focus:ring-orange-500"
-                                    value={editData.date}
-                                    onChange={(e) => setEditData({ ...editData, date: e.target.value })}
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-3">เลือกเวลาใหม่</label>
-                                <div className="grid grid-cols-4 gap-2 max-h-40 overflow-y-auto p-1 border border-gray-100 rounded-xl">
-                                    {[
-                                        '11:00', '11:30', '12:00', '12:30', '13:00', '13:30',
-                                        '17:00', '17:30', '18:00', '18:30', '19:00', '19:30',
-                                        '20:00', '20:30'
-                                    ].map((t) => (
-                                        <button
-                                            key={t}
-                                            type="button" // ระบุเป็น button เพื่อไม่ให้กดแล้วไป trigger submit ของฟอร์ม
-                                            onClick={() => setEditData({ ...editData, time: t })}
-                                            className={`py-2 rounded-lg text-xs font-bold transition-all duration-200 ${
-                                                editData.time === t
-                                                ? 'bg-orange-500 text-white shadow-md shadow-orange-200 scale-105'
-                                                : 'bg-gray-50 text-gray-600 hover:bg-orange-100 hover:text-orange-600'
-                                                }`}
-                                        >
-                                            {t}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">จำนวนแขก</label>
-                                <input
-                                    type="number" min="1" max="10"
-                                    className="w-full border rounded-xl px-4 py-2 outline-none focus:ring-2 focus:ring-orange-500"
-                                    value={editData.guests}
-                                    onChange={(e) => setEditData({ ...editData, guests: e.target.value })}
-                                />
-                            </div>
-                        </div>
-
-                        <div className="flex gap-3 mt-8">
-                            <button
-                                onClick={handleUpdate}
-                                className="flex-1 bg-orange-500 text-white font-bold py-3 rounded-xl hover:bg-orange-600 transition-colors"
-                            >
-                                บันทึกการเปลี่ยนแปลง
-                            </button>
-                            <button
-                                onClick={() => setIsEditModalOpen(false)}
-                                className="flex-1 bg-gray-100 text-gray-600 font-bold py-3 rounded-xl hover:bg-gray-200 transition-colors"
-                            >
-                                ยกเลิก
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
+            {/* การลบประวัติ  */}
+            <ConfirmDeleteModal
+                isOpen={isDeleteModalOpen}
+                onClose={() => setIsDeleteModalOpen(false)}
+                onConfirm={() => {
+                    handleDelete(deleteTargetId);
+                    setIsDeleteModalOpen(false);
+                }}
+                title="ลบประวัติการจอง?"
+                description="คุณแน่ใจใช่ไหมที่จะลบข้อมูลนี้ออกจากรายการ?"
+            />
         </div>
     );
 }

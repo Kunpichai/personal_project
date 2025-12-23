@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { MapPin, Clock, Users, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import useUserStore from '../stores/userStore';
 import axios from 'axios';
 
@@ -109,7 +108,7 @@ export function RestaurantDetailPage() {
     <div className="min-h-screen bg-white">
       {/* Hero Image */}
       <div className="relative h-72 lg:h-96 overflow-hidden bg-gray-900">
-        <ImageWithFallback
+        <img
           src={restaurant.image}
           alt={restaurant.name}
           className="w-full h-full object-cover opacity-90"

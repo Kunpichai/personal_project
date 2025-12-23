@@ -1,7 +1,6 @@
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import createHttpError from "http-errors"
-import identityKeyUtil from "../utils/identity-key.util.js"
 import prisma from "../config/prisma.config.js"
 import { loginSchema, registerSchema } from '../schemas/auth.schema.js'
 import { createUser, getUserBy } from '../services/user.service.js'
@@ -68,8 +67,4 @@ export const login = async (req,res,next) => {
   user : userData
  })
 
-}
-
-export const getMe = (req, res) => {
- res.json({ user: req.user })
 }

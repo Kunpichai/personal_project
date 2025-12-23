@@ -24,11 +24,12 @@ app.use(compression())
 
 app.use(express.json())
 
-app.use('/api/v1/restaurants', restaurantRouter);
-app.use("/api/v1/booking", bookingRouter)
-app.get('/history', authenticateMiddleware, getBookingHistory);
 app.use("/api/v1", mainRouter )
-app.use('/api/v1/admin', adminRouter);
+app.use('/api/v1/restaurants', restaurantRouter);
+
+app.use("/api/v1/booking", authenticateMiddleware ,bookingRouter)
+
+app.use('/api/v1/admin', authenticateMiddleware ,adminRouter);
 
 
 
