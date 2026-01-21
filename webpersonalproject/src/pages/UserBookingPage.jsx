@@ -88,8 +88,7 @@ export default function MyBookingPage() {
             toast.error("ไม่สามารถลบข้อมูลได้");
         }
     };
-
-    // --- ฟังก์ชันเปิด Modal พร้อมใส่ข้อมูลเดิมลงไป ---
+    
     const openEditModal = (booking) => {
         const bookingDate = booking.date || booking.bookingDate;
 
@@ -114,14 +113,11 @@ export default function MyBookingPage() {
     // --- ฟังก์ชันส่งข้อมูลแก้ไขไป Backend ---
     const handleUpdate = async () => {
         try {
-
             if (!editData.id) {
                 toast.error("ไม่พบรหัสการจอง (ID is undefined)");
                 return;
             }
-
             const token = useUserStore.getState().accessToken;
-
             await axios.patch(`http://localhost:8888/api/v1/booking/${editData.id}`,
                 { date: editData.date, time: editData.time, guests: Number(editData.guests) },
                 { headers: { Authorization: `Bearer ${token}` } }

@@ -22,6 +22,7 @@ const user = registerSchema.parse(req.body)
  console.log('haveUser', haveUser
  )
  if(haveUser) {
+  // เป็น Library สร้าง Error Object ที่ระบุรหัสสถานะ HTTP Status Code ส่งกลับไปบอก Frontend
    return next(createHttpError[409]('This user already register')) }
 
  const newUser = {

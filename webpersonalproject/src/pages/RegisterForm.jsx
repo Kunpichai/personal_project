@@ -10,6 +10,14 @@ function RegisterForm({ open, onOpenChange, mode, onModeChange }) {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [mobile, setMobile] = useState('');
+  const resetForm = () => {
+    setEmail('');
+    setPassword('');
+    setConfirmPassword('');
+    setFirstName('');
+    setLastName('');
+    setMobile('');
+  };
 
   if (!open) return null; // ปิด Modal ถ้า open เป็น false
 
@@ -30,14 +38,6 @@ function RegisterForm({ open, onOpenChange, mode, onModeChange }) {
     }
   };
 
-  const resetForm = () => {
-    setEmail('');
-    setPassword('');
-    setConfirmPassword('');
-    setFirstName('');
-    setLastName('');
-    setMobile('');
-  };
 
   return (
     // Backdrop Overlay
